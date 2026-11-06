@@ -6,6 +6,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +17,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+    Button btn1;
+    Button btn2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,9 +31,20 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        btn1 = findViewById(R.id.det_jugador);
+        btn2 = findViewById(R.id.det_partidos);
+
         /*Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);*/
+
+        btn1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(MainActivity.this, Jugador.class);
+                startActivity(i);
+            }
+        });
 
     }
 
