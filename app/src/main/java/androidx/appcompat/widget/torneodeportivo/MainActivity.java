@@ -32,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
         btn1 = findViewById(R.id.regis_jugador);
         btn2 = findViewById(R.id.crear_torneo);
-
+        /**/
         Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
