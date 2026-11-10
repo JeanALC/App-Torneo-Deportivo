@@ -34,9 +34,9 @@ public class MainActivity extends AppCompatActivity {
         btn1 = findViewById(R.id.det_jugador);
         btn2 = findViewById(R.id.det_partidos);
 
-        /*Toolbar toolbar = findViewById(R.id.mitoolbar);
+        Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
-        setSupportActionBar(toolbar);*/
+        setSupportActionBar(toolbar);
 
         btn1.setOnClickListener(new View.OnClickListener() {
             @Override
