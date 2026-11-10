@@ -25,24 +25,25 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
-        android:id="@+id/det_jugador"
+        android:id="@+id/regis_jugador"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="52dp"
         android:layout_marginBottom="60dp"
-        android:hint="Ver detalles del jugador"
-        app:layout_constraintBottom_toTopOf="@+id/de_partidos"
+        android:text="Registrar jugador"
+        android:textColor="@android:color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_Descripcion"
         app:layout_constraintVertical_bias="0.989" />
 
     <Button
-        android:id="@+id/det_partidos"
+        android:id="@+id/crear_torneo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="320dp"
-        android:hint="Ver detalles del partido"
+        android:text="Crear torneo"
+        android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
