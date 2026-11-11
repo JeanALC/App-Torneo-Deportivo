@@ -43,10 +43,8 @@ public class JugadorActivity extends AppCompatActivity {
         });
 
         Toolbar toolbar = findViewById(R.id.mitoolbar);
+        toolbar.setTitle("");
         setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("");
-        }
 
         etNombre = findViewById(R.id.et_NombreJugador);
         etCorreo = findViewById(R.id.et_CorreoJugador);
