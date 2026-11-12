@@ -29,25 +29,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="52dp"
-        android:layout_marginBottom="60dp"
         android:text="Registrar jugador"
         android:textColor="@android:color/white"
+        app:layout_constraintBottom_toTopOf="@+id/b_guardarListaJugadores"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_Descripcion"
-        app:layout_constraintVertical_bias="0.989" />
+        app:layout_constraintVertical_bias="0.212" />
 
     <Button
         android:id="@+id/crear_torneo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="320dp"
+        android:layout_marginBottom="232dp"
         android:text="Crear torneo"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/b_guardarListaJugadores"
+        app:layout_constraintVertical_bias="1.0" />
 
     <Button
         android:id="@+id/boton_iniciarSesion"
@@ -59,4 +62,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/b_guardarListaJugadores"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ver lista de jugadores"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="365dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

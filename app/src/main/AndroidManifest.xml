@@ -22,15 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity2"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Jugador"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Notificacion"
+            android:name=".ListaJugadoresActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

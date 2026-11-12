@@ -7,63 +7,57 @@
 
     <TextView
         android:id="@+id/tv_nombre"
-        android:layout_width="313dp"
-        android:layout_height="22dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:text="Nombre del jugador"
         android:textColor="#1B5E20"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/tv_posicion"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tv_correo"
-        android:layout_width="196dp"
-        android:layout_height="21dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:text="Correo electrónico"
         android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.386"
+        app:layout_constraintTop_toBottomOf="@id/tv_nombre"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="128dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tv_posicion"
-        android:layout_width="283dp"
-        android:layout_height="19dp"
-        android:layout_marginBottom="24dp"
-        android:text="Posición: Delantero"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Posición"
         android:textSize="15sp"
-        app:layout_constraintBottom_toTopOf="@+id/tv_norreo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.617"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tv_correo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tv_capitan"
-        android:layout_width="231dp"
-        android:layout_height="22dp"
-        android:layout_marginBottom="20dp"
-        android:text="Capitán: Sí"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Capitán"
         android:textSize="15sp"
-        app:layout_constraintBottom_toTopOf="@+id/tv_disponibilidad"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.461"
+        app:layout_constraintTop_toBottomOf="@id/tv_posicion"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_norreo"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tv_disponibilidad"
-        android:layout_width="155dp"
-        android:layout_height="26dp"
-        android:text="Disponible: Sí"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Disponibilidad"
         android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.324"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="202dp" />
+        app:layout_constraintTop_toBottomOf="@id/tv_capitan"
+        app:layout_constraintVertical_bias="0.014" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
