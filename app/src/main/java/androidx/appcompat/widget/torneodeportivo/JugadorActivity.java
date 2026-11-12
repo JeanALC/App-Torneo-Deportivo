@@ -1,3 +1,4 @@
+
 package androidx.appcompat.widget.torneodeportivo;
 
 import android.os.Bundle;
@@ -12,6 +13,8 @@ import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
+import android.content.Intent;
+import android.widget.ArrayAdapter;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -27,15 +30,15 @@ public class JugadorActivity extends AppCompatActivity {
     private CheckBox cbCapitan;
     private RadioGroup rgDisponibilidad;
     private Button btnGuardar;
-    private final String[] posiciones = {
-            "Seleccione una posición", "Portero", "Defensa", "Mediocampista", "Delantero"
-    };
+
+    private final String[] posiciones = {"Seleccione una posición", "Portero", "Defensa", "Mediocampista", "Delantero"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_jugador);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -53,11 +56,17 @@ public class JugadorActivity extends AppCompatActivity {
         rgDisponibilidad = findViewById(R.id.rg_Disponibilidad);
         btnGuardar = findViewById(R.id.btn_guardarJugador);
 
-        spPosicion.setAdapter(new AdapterJugador(this, posiciones));
+        spPosicion.setAdapter(new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_dropdown_item,
+                posiciones
+        ));
+
         btnGuardar.setOnClickListener(v -> guardarJugador());
     }
 
     private void guardarJugador() {
+
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
 
@@ -87,9 +96,11 @@ public class JugadorActivity extends AppCompatActivity {
         String posicion = spPosicion.getSelectedItem().toString();
         boolean capitan = cbCapitan.isChecked();
         boolean disponible = (checkedId == R.id.rb_disponible);
+        Jugador jugador = new Jugador(nombre, correo, posicion, capitan, disponible);
 
-        String resumen = "Jugador guardado: " + nombre + "\nPosición: " + posicion + "\nCapitán: " + (capitan ? "Sí" : "No") + "\nDisponible: " + (disponible ? "Sí" : "No");
-        Toast.makeText(this, resumen, Toast.LENGTH_LONG).show();
+        ListaJugadoresActivity.listaJugadores.add(jugador);
+        Toast.makeText(this, "Jugador registrado correctamente", Toast.LENGTH_SHORT).show();
+        startActivity(new Intent(this, ListaJugadoresActivity.class));
         limpiarFormulario();
     }
 
@@ -112,15 +123,19 @@ public class JugadorActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+
         if (id == R.id.menu_setiing) {
             Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
             return true;
+
         } else if (id == R.id.action_exit) {
             finishAffinity();
             return true;
         }
+
         return super.onOptionsItemSelected(item);
     }
+
     public void nuevoMensaje(View view) {
         finish();
     }
