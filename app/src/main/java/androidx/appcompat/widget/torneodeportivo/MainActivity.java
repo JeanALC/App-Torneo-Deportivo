@@ -17,7 +17,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    Button btn1, btn2, btn3;
+    Button btn1, btn2, btn3, btn4;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
         btn1 = findViewById(R.id.regis_jugador);
         btn2 = findViewById(R.id.crear_torneo);
         btn3 = findViewById(R.id.boton_iniciarSesion);
+        btn4 = findViewById(R.id.b_guardarListaJugadores);
 
         Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
@@ -58,6 +59,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent i = new Intent(MainActivity.this, Login.class);
+                startActivity(i);
+            }
+        });
+
+        btn4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(MainActivity.this, ListaJugadoresActivity.class);
                 startActivity(i);
             }
         });
