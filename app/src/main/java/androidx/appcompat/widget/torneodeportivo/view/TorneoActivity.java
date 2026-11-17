@@ -1,9 +1,9 @@
-package androidx.appcompat.widget.torneodeportivo;
+package androidx.appcompat.widget.torneodeportivo.view;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.torneodeportivo.R;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;

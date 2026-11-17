@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TorneoDeportivo">
         <activity
-            android:name=".MainActivity"
+            android:name=".view.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,19 +22,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ListaJugadoresActivity"
+            android:name=".view.ListaJugadoresActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".JugadorActivity"
+            android:name=".view.JugadorActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TorneoActivity"
+            android:name=".view.TorneoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Login"
+            android:name=".view.Login"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

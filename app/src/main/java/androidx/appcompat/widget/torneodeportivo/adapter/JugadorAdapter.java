@@ -1,5 +1,5 @@
 
-package androidx.appcompat.widget.torneodeportivo;
+package androidx.appcompat.widget.torneodeportivo.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,6 +7,8 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.torneodeportivo.R;
+import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;

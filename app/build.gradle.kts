@@ -33,7 +33,9 @@ android {
 }
 
 dependencies {
-    implementation("com.android.volley:volley:1.2.1")
+    val room_version = "2.8.4"
+    implementation("androidx.room:room-runtime:2.8.4")
+    annotationProcessor("androidx.room:room-compiler:2.8.4")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

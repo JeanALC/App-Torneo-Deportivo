@@ -1,7 +1,13 @@
-package androidx.appcompat.widget.torneodeportivo;
+package androidx.appcompat.widget.torneodeportivo.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "jugadores")
 public class Jugador {
 
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String nombre;
     private String correo;
     private String posicion;
@@ -14,6 +20,14 @@ public class Jugador {
         this.posicion = posicion;
         this.capitan = capitan;
         this.disponible = disponible;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNombre() {
