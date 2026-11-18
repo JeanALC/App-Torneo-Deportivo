@@ -7,23 +7,25 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.content.Intent;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
-import android.content.Intent;
 import android.widget.ArrayAdapter;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.widget.torneodeportivo.R;
+import androidx.appcompat.widget.torneodeportivo.model.BaseDeDatos;
 import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class JugadorActivity extends AppCompatActivity {
 
@@ -33,23 +35,35 @@ public class JugadorActivity extends AppCompatActivity {
     private RadioGroup rgDisponibilidad;
     private Button btnGuardar;
 
-    private final String[] posiciones = {"Seleccione una posición", "Portero", "Defensa", "Mediocampista", "Delantero"};
+    private BaseDeDatos db;
+
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final String[] posiciones = {
+            "Seleccione una posición",
+            "Portero",
+            "Defensa",
+            "Mediocampista",
+            "Delantero"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_jugador);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main), (v, insets) -> {
+                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                    return insets;
+                });
 
         Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
+        db = BaseDeDatos.getInstance(this);
 
         etNombre = findViewById(R.id.et_NombreJugador);
         etCorreo = findViewById(R.id.et_CorreoJugador);
@@ -63,7 +77,6 @@ public class JugadorActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_dropdown_item,
                 posiciones
         ));
-
         btnGuardar.setOnClickListener(v -> guardarJugador());
     }
 
@@ -90,6 +103,7 @@ public class JugadorActivity extends AppCompatActivity {
         }
 
         int checkedId = rgDisponibilidad.getCheckedRadioButtonId();
+
         if (checkedId == -1) {
             Toast.makeText(this, "Indica la disponibilidad", Toast.LENGTH_SHORT).show();
             return;
@@ -98,12 +112,36 @@ public class JugadorActivity extends AppCompatActivity {
         String posicion = spPosicion.getSelectedItem().toString();
         boolean capitan = cbCapitan.isChecked();
         boolean disponible = (checkedId == R.id.rb_disponible);
-        Jugador jugador = new Jugador(nombre, correo, posicion, capitan, disponible);
 
-        ListaJugadoresActivity.listaJugadores.add(jugador);
-        Toast.makeText(this, "Jugador registrado correctamente", Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(this, ListaJugadoresActivity.class));
-        limpiarFormulario();
+        Jugador jugador = new Jugador(
+                nombre,
+                correo,
+                posicion,
+                capitan,
+                disponible
+        );
+        btnGuardar.setEnabled(false);
+
+        io.execute(() -> {
+
+            try {
+                db.jugadorDao().insertar(jugador);
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "Jugador registrado correctamente", Toast.LENGTH_SHORT).show();
+                    limpiarFormulario();
+                    btnGuardar.setEnabled(true);
+                    startActivity(new Intent(this, ListaJugadoresActivity.class
+                    ));
+
+                });
+
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    btnGuardar.setEnabled(true);
+                    Toast.makeText(this, "Error al registrar: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
+            }
+        });
     }
 
     private void limpiarFormulario() {
@@ -125,11 +163,9 @@ public class JugadorActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-
         if (id == R.id.menu_setiing) {
             Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
             return true;
-
         } else if (id == R.id.action_exit) {
             finishAffinity();
             return true;
@@ -140,5 +176,11 @@ public class JugadorActivity extends AppCompatActivity {
 
     public void nuevoMensaje(View view) {
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        io.shutdown();
     }
 }
