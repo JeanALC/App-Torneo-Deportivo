@@ -157,7 +157,7 @@
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <Button
-                android:id="@+id/btn_partidos"
+                android:id="@+id/btnProgramarPartidos"
                 android:layout_width="0dp"
                 android:layout_height="55dp"
                 android:layout_marginStart="24dp"
@@ -180,7 +180,7 @@
                 android:text="Tabla de posiciones"
                 android:textColor="@android:color/white"
                 android:backgroundTint="#50C878"
-                app:layout_constraintTop_toBottomOf="@id/btn_partidos"
+                app:layout_constraintTop_toBottomOf="@id/btnProgramarPartidos"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
