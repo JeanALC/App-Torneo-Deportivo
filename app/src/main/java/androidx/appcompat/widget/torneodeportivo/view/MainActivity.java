@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
         btn1 = findViewById(R.id.regis_jugador);
         btn2 = findViewById(R.id.crear_torneo);
+        btn3 = findViewById(R.id.btnVerTorneos);
         btn4 = findViewById(R.id.b_guardarListaJugadores);
 
         Toolbar toolbar = findViewById(R.id.mitoolbar);
@@ -51,6 +52,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent i = new Intent(MainActivity.this, TorneoActivity.class);
+                startActivity(i);
+            }
+        });
+
+        btn3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(MainActivity.this, ListaTorneosActivity.class);
                 startActivity(i);
             }
         });
