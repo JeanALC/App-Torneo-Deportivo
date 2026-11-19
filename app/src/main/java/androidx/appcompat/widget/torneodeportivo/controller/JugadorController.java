@@ -10,12 +10,12 @@ import java.util.List;
 
 public class JugadorController {
     private BaseDeDatos db;
-
     public JugadorController(Context context) {
         db = BaseDeDatos.getInstance(context);
     }
 
     public String validarJugador(String nombre, String correo, String posicion) {
+
         if (nombre.isEmpty()) {
             return "Ingresa el nombre del jugador";
         }
