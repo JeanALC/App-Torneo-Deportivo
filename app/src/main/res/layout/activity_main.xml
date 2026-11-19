@@ -11,146 +11,180 @@
 
     <include
         android:id="@+id/mitoolbar"
-        layout="@layout/mi_toolbar" />
+        layout="@layout/mi_toolbar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_Descripcion"
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="28dp"
-        android:gravity="center"
-        android:text="TORNEO DEPORTIVO AMATEUR"
-        android:textColor="#172B4D"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/mitoolbar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <TextView
-        android:id="@+id/tv_subtitulo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="Vas a hacer tus equipos"
-        android:textColor="#687386"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/tv_Descripcion"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
 
-    <TextView
-        android:id="@+id/tv_modulos"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="30dp"
-        android:text="Lista de lo que puedes hacer"
-        android:textColor="#172B4D"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/tv_subtitulo"
-        app:layout_constraintStart_toStartOf="parent" />
+            <TextView
+                android:id="@+id/tv_Descripcion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="28dp"
+                android:gravity="center"
+                android:text="TORNEO DEPORTIVO AMATEUR"
+                android:textColor="#172B4D"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/regis_jugador"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="18dp"
-        android:text="Registrar jugador"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/tv_modulos"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <TextView
+                android:id="@+id/tv_subtitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Vas a hacer tus equipos"
+                android:textColor="#687386"
+                android:textSize="14sp"
+                app:layout_constraintTop_toBottomOf="@id/tv_Descripcion"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/b_guardarListaJugadores"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Ver lista de jugadores"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/regis_jugador"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <TextView
+                android:id="@+id/tv_modulos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="30dp"
+                android:text="Lista de lo que puedes hacer"
+                android:textColor="#172B4D"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/tv_subtitulo"
+                app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
-        android:id="@+id/crear_torneo"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Crear torneo"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/b_guardarListaJugadores"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <Button
+                android:id="@+id/regis_jugador"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="18dp"
+                android:text="Registrar jugador"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/tv_modulos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/btn_equipos"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Administrar equipos"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/crear_torneo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <Button
+                android:id="@+id/b_guardarListaJugadores"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Ver lista de jugadores"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/regis_jugador"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/btn_partidos"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Programar partidos"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/btn_equipos"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <Button
+                android:id="@+id/crear_torneo"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Crear torneo"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/b_guardarListaJugadores"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/btn_posiciones"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Tabla de posiciones"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/btn_partidos"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <Button
+                android:id="@+id/btnVerTorneos"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Ver torneos registrados"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/crear_torneo"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
-    <Button
-        android:id="@+id/btn_estadisticas"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="12dp"
-        android:text="Estadísticas"
-        android:textColor="@android:color/white"
-        android:backgroundTint="#50C878"
-        app:layout_constraintTop_toBottomOf="@id/btn_posiciones"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <Button
+                android:id="@+id/btn_equipos"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Administrar equipos"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/btnVerTorneos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <Button
+                android:id="@+id/btn_partidos"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Programar partidos"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/btn_equipos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <Button
+                android:id="@+id/btn_posiciones"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Tabla de posiciones"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/btn_partidos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <Button
+                android:id="@+id/btn_estadisticas"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Estadísticas"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#50C878"
+                app:layout_constraintTop_toBottomOf="@id/btn_posiciones"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

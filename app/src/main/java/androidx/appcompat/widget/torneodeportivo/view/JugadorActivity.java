@@ -2,7 +2,6 @@
 package androidx.appcompat.widget.torneodeportivo.view;
 
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -18,7 +17,6 @@ import android.widget.ArrayAdapter;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.widget.torneodeportivo.R;
-import androidx.appcompat.widget.torneodeportivo.model.BaseDeDatos;
 import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -26,6 +24,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import androidx.appcompat.widget.torneodeportivo.controller.JugadorController;
 
 public class JugadorActivity extends AppCompatActivity {
 
@@ -35,7 +35,7 @@ public class JugadorActivity extends AppCompatActivity {
     private RadioGroup rgDisponibilidad;
     private Button btnGuardar;
 
-    private BaseDeDatos db;
+    private JugadorController jugadorController;
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final String[] posiciones = {
@@ -63,7 +63,7 @@ public class JugadorActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
-        db = BaseDeDatos.getInstance(this);
+        jugadorController = new JugadorController(this);
 
         etNombre = findViewById(R.id.et_NombreJugador);
         etCorreo = findViewById(R.id.et_CorreoJugador);
@@ -71,34 +71,18 @@ public class JugadorActivity extends AppCompatActivity {
         cbCapitan = findViewById(R.id.cb_Capitan);
         rgDisponibilidad = findViewById(R.id.rg_Disponibilidad);
         btnGuardar = findViewById(R.id.btn_guardarJugador);
-
-        spPosicion.setAdapter(new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_dropdown_item,
-                posiciones
-        ));
+        spPosicion.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, posiciones));
         btnGuardar.setOnClickListener(v -> guardarJugador());
     }
 
     private void guardarJugador() {
-
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
+        String posicion = spPosicion.getSelectedItem().toString();
+        String error = jugadorController.validarJugador(nombre, correo, posicion);
 
-        if (nombre.isEmpty()) {
-            etNombre.setError("Ingresa el nombre del jugador");
-            etNombre.requestFocus();
-            return;
-        }
-
-        if (correo.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            etCorreo.setError("Ingresa un correo válido");
-            etCorreo.requestFocus();
-            return;
-        }
-
-        if (spPosicion.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Selecciona una posición", Toast.LENGTH_SHORT).show();
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -109,30 +93,22 @@ public class JugadorActivity extends AppCompatActivity {
             return;
         }
 
-        String posicion = spPosicion.getSelectedItem().toString();
         boolean capitan = cbCapitan.isChecked();
-        boolean disponible = (checkedId == R.id.rb_disponible);
+        boolean disponible = checkedId == R.id.rb_disponible;
 
-        Jugador jugador = new Jugador(
-                nombre,
-                correo,
-                posicion,
-                capitan,
-                disponible
-        );
+        Jugador jugador = new Jugador(nombre, correo, posicion, capitan, disponible);
         btnGuardar.setEnabled(false);
-
         io.execute(() -> {
 
             try {
-                db.jugadorDao().insertar(jugador);
+                jugadorController.insertar(jugador);
+
                 runOnUiThread(() -> {
                     Toast.makeText(this, "Jugador registrado correctamente", Toast.LENGTH_SHORT).show();
                     limpiarFormulario();
                     btnGuardar.setEnabled(true);
-                    startActivity(new Intent(this, ListaJugadoresActivity.class
-                    ));
 
+                    startActivity(new Intent(this, ListaJugadoresActivity.class));
                 });
 
             } catch (Exception e) {
