@@ -14,20 +14,22 @@ import androidx.appcompat.widget.torneodeportivo.model.BaseDeDatos;
 import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import androidx.appcompat.widget.torneodeportivo.controller.JugadorController;
 
 public class ListaJugadoresActivity extends AppCompatActivity {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private RecyclerView rv;
     private TextView tvVacio;
+    private JugadorController jugadorController;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_lista_jugadores);
+        jugadorController = new JugadorController(this);
         rv = findViewById(R.id.rvJugadores);
         tvVacio = findViewById(R.id.tvVacio);
         rv.setLayoutManager(new LinearLayoutManager(this));
@@ -40,22 +42,24 @@ public class ListaJugadoresActivity extends AppCompatActivity {
     }
     private void cargar() {
         io.execute(() -> {
-            List<Jugador> lista = BaseDeDatos.getInstance(this).jugadorDao().listar();
+            List<Jugador> lista = jugadorController.listar();
             runOnUiThread(() -> {
                 tvVacio.setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
-                rv.setAdapter(new JugadorAdapter(lista,
+                rv.setAdapter(new JugadorAdapter(
+                        lista,
                         j -> {
                             Intent i = new Intent(this, JugadorActivity.class);
                             i.putExtra("id_jugador", j.getId());
                             startActivity(i);
                         },
-                        j -> confirmarEliminar(j)));
+                        j -> confirmarEliminar(j)
+                ));
             });
         });
     }
     private void confirmarEliminar(Jugador j) {
         new AlertDialog.Builder(this).setTitle("Eliminar jugador").setMessage("¿Eliminar a " + j.getNombre() + "?").setPositiveButton("Eliminar", (d, w) -> io.execute(() -> {
-                    BaseDeDatos.getInstance(this).jugadorDao().eliminar(j);
+                    jugadorController.eliminar(j);
                     runOnUiThread(this::cargar);
                 })).setNegativeButton("Cancelar", null).show();
     }
