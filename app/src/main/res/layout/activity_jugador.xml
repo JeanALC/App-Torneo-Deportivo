@@ -129,6 +129,7 @@
         android:layout_marginTop="20dp"
         android:text="Guardar jugador"
         android:textColor="@android:color/white"
+        android:backgroundTint="#50C878"
         app:layout_constraintTop_toBottomOf="@id/rg_Disponibilidad"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
