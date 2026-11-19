@@ -5,7 +5,6 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "jugadores")
 public class Jugador {
-
     @PrimaryKey(autoGenerate = true)
     private int id;
     private String nombre;
