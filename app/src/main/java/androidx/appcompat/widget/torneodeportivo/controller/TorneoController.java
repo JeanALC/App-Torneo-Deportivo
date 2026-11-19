@@ -3,6 +3,8 @@ package androidx.appcompat.widget.torneodeportivo.controller;
 import android.content.Context;
 
 import androidx.appcompat.widget.torneodeportivo.model.BaseDeDatos;
+import androidx.appcompat.widget.torneodeportivo.model.Inscripcion;
+import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.appcompat.widget.torneodeportivo.model.Torneo;
 
 import java.util.List;
@@ -39,6 +41,41 @@ public class TorneoController {
         return null;
     }
 
+    public String validarInscripcion(int torneoId, int jugadorId) {
+        Torneo torneo = db.torneoDao().buscarPorId(torneoId);
+
+        if (torneo == null) {
+            return "El torneo no existe";
+        }
+
+        int inscritos = db.inscripcionDao().contarInscritos(torneoId);
+
+        if (inscritos >= torneo.getMaxParticipantes()) {
+            return "El torneo ya alcanzó su capacidad máxima";
+        }
+
+        int existe = db.inscripcionDao().verificarInscripcion(torneoId, jugadorId);
+
+        if (existe > 0) {
+            return "El jugador ya está inscrito en este torneo";
+        }
+
+        return null;
+    }
+
+    public void inscribirJugador(int torneoId, int jugadorId) {
+        Inscripcion inscripcion = new Inscripcion(torneoId, jugadorId);
+        db.inscripcionDao().insertar(inscripcion);
+    }
+
+    public List<Jugador> listarInscritos(int torneoId) {
+        return db.inscripcionDao().listarJugadoresInscritos(torneoId);
+    }
+
+    public int contarInscritos(int torneoId) {
+        return db.inscripcionDao().contarInscritos(torneoId);
+    }
+
     public void insertar(Torneo torneo) {
         db.torneoDao().insertar(torneo);
     }
@@ -58,4 +95,10 @@ public class TorneoController {
     public void eliminar(Torneo torneo) {
         db.torneoDao().eliminar(torneo);
     }
+
+    public List<Jugador> listarJugadores() {
+        return db.jugadorDao().listar();
+    }
+
+
 }
