@@ -29,6 +29,7 @@ public class InscripcionActivity extends AppCompatActivity {
     private TorneoController controller;
     private List<Torneo> torneos = new ArrayList<>();
     private List<Jugador> jugadores = new ArrayList<>();
+    private boolean guardando;
     private ExecutorService io = Executors.newSingleThreadExecutor();
 
     @Override
@@ -50,6 +51,7 @@ public class InscripcionActivity extends AppCompatActivity {
 
         controller = new TorneoController(this);
 
+        btnInscribir.setEnabled(false);
         cargarDatos();
 
         spTorneo.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
@@ -70,10 +72,15 @@ public class InscripcionActivity extends AppCompatActivity {
 
     private void cargarDatos() {
         io.execute(() -> {
-            torneos = controller.listar();
-            jugadores = controller.listarJugadores();
+            List<Torneo> torneosCargados = controller.listar();
+            List<Jugador> jugadoresCargados = controller.listarJugadores();
 
             runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                torneos = torneosCargados;
+                jugadores = jugadoresCargados;
                 if (torneos.isEmpty()) {
                     Toast.makeText(this, "Primero debes crear un torneo", Toast.LENGTH_LONG).show();
                     finish();
@@ -111,53 +118,73 @@ public class InscripcionActivity extends AppCompatActivity {
     }
 
     private void inscribir() {
-        if (torneos.isEmpty() || jugadores.isEmpty()) {
+        Torneo torneo = torneoSeleccionado();
+        int posicionJugador = spJugador.getSelectedItemPosition();
+        if (guardando || torneo == null || !torneo.admiteCrucesIndividuales()
+                || posicionJugador < 0 || posicionJugador >= jugadores.size()) {
             return;
         }
+        Jugador jugador = jugadores.get(posicionJugador);
 
-        Torneo torneo = torneos.get(spTorneo.getSelectedItemPosition());
-        Jugador jugador = jugadores.get(spJugador.getSelectedItemPosition());
-
+        guardando = true;
         btnInscribir.setEnabled(false);
 
         io.execute(() -> {
-            String error = controller.validarInscripcion(torneo.getId(), jugador.getId());
-
-            if (error != null) {
-                runOnUiThread(() -> {
-                    Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
-                    btnInscribir.setEnabled(true);
-                });
-                return;
-            }
-
             try {
-                controller.inscribirJugador(torneo.getId(), jugador.getId());
+                String error = controller.inscribirJugador(torneo.getId(), jugador.getId());
 
                 runOnUiThread(() -> {
-                    Toast.makeText(this, "Jugador inscrito correctamente", Toast.LENGTH_SHORT).show();
-                    actualizarInscritos();
-                    btnInscribir.setEnabled(true);
+                    if (error == null) {
+                        Toast.makeText(this, "Jugador inscrito correctamente", Toast.LENGTH_SHORT).show();
+                        actualizarInscritos();
+                    } else {
+                        Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+                    }
+                    guardando = false;
+                    actualizarBotonInscribir();
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
                     Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                    btnInscribir.setEnabled(true);
+                    guardando = false;
+                    actualizarBotonInscribir();
                 });
             }
         });
     }
 
+    private Torneo torneoSeleccionado() {
+        int posicion = spTorneo.getSelectedItemPosition();
+        return posicion >= 0 && posicion < torneos.size() ? torneos.get(posicion) : null;
+    }
+
+    private void actualizarBotonInscribir() {
+        Torneo torneo = torneoSeleccionado();
+        btnInscribir.setEnabled(!guardando && torneo != null && torneo.admiteCrucesIndividuales());
+    }
+
     private void actualizarInscritos() {
-        if (torneos.isEmpty()) {
+        if (isDestroyed() || isFinishing()) {
             return;
         }
-        Torneo torneo = torneos.get(spTorneo.getSelectedItemPosition());
+        Torneo torneo = torneoSeleccionado();
+        actualizarBotonInscribir();
+        if (torneo == null) {
+            return;
+        }
+        if (!torneo.admiteCrucesIndividuales()) {
+            tvCupos.setText("Modalidad o formato aún no disponible");
+            tvListaInscritos.setText("");
+            return;
+        }
         io.execute(() -> {
             List<Jugador> inscritos = controller.listarInscritos(torneo.getId());
             int cantidad = controller.contarInscritos(torneo.getId());
 
             runOnUiThread(() -> {
+                if (isDestroyed() || torneoSeleccionado() != torneo) {
+                    return;
+                }
                 tvCupos.setText("Inscritos: " + cantidad + " / " + torneo.getMaxParticipantes());
 
                 if (inscritos.isEmpty()) {

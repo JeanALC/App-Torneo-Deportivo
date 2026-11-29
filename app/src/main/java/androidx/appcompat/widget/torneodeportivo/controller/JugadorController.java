@@ -14,18 +14,14 @@ public class JugadorController {
         db = BaseDeDatos.getInstance(context);
     }
 
-    public String validarJugador(String nombre, String correo, String posicion) {
+    public String validarJugador(String nombre, String correo) {
 
         if (nombre.isEmpty()) {
             return "Ingresa el nombre del jugador";
         }
 
-        if (correo.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+        if (!correo.isEmpty() && !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
             return "Ingresa un correo válido";
-        }
-
-        if (posicion.equals("Seleccione una posición")) {
-            return "Selecciona una posición";
         }
 
         return null;
@@ -47,7 +43,14 @@ public class JugadorController {
         db.jugadorDao().actualizar(jugador);
     }
 
-    public void eliminar(Jugador jugador) {
-        db.jugadorDao().eliminar(jugador);
+    public boolean eliminar(Jugador jugador) {
+        return db.runInTransaction(() -> {
+            if (db.inscripcionDao().tieneJugador(jugador.getId())
+                    || db.partidoDao().tieneJugador(jugador.getId())) {
+                return false;
+            }
+            db.jugadorDao().eliminar(jugador);
+            return true;
+        });
     }
 }

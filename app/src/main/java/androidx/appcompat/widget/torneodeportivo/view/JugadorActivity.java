@@ -39,7 +39,7 @@ public class JugadorActivity extends AppCompatActivity {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final String[] posiciones = {
-            "Seleccione una posición",
+            "Sin especificar",
             "Portero",
             "Defensa",
             "Mediocampista",
@@ -78,8 +78,8 @@ public class JugadorActivity extends AppCompatActivity {
     private void guardarJugador() {
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
-        String posicion = spPosicion.getSelectedItem().toString();
-        String error = jugadorController.validarJugador(nombre, correo, posicion);
+        String posicion = spPosicion.getSelectedItemPosition() == 0 ? "" : spPosicion.getSelectedItem().toString();
+        String error = jugadorController.validarJugador(nombre, correo);
 
         if (error != null) {
             Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
@@ -88,13 +88,8 @@ public class JugadorActivity extends AppCompatActivity {
 
         int checkedId = rgDisponibilidad.getCheckedRadioButtonId();
 
-        if (checkedId == -1) {
-            Toast.makeText(this, "Indica la disponibilidad", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         boolean capitan = cbCapitan.isChecked();
-        boolean disponible = checkedId == R.id.rb_disponible;
+        boolean disponible = checkedId != R.id.rb_NoDisponible;
 
         Jugador jugador = new Jugador(nombre, correo, posicion, capitan, disponible);
         btnGuardar.setEnabled(false);
@@ -125,7 +120,7 @@ public class JugadorActivity extends AppCompatActivity {
         etCorreo.setText("");
         spPosicion.setSelection(0);
         cbCapitan.setChecked(false);
-        rgDisponibilidad.clearCheck();
+        rgDisponibilidad.check(R.id.rb_disponible);
         etNombre.requestFocus();
     }
 
@@ -139,10 +134,7 @@ public class JugadorActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.menu_setiing) {
-            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.action_exit) {
+        if (id == R.id.action_exit) {
             finishAffinity();
             return true;
         }

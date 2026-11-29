@@ -10,7 +10,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 @Database(
         entities = {Jugador.class, Torneo.class, Inscripcion.class, Partido.class},
-        version = 4,
+        version = 5,
         exportSchema = false
 )
 
@@ -58,13 +58,23 @@ public abstract class BaseDeDatos extends RoomDatabase {
         }
     };
 
-    public static BaseDeDatos getInstance(Context context) {
+    private static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("UPDATE partidos SET fecha = printf('%04d-%02d-%02d', " +
+                    "substr(fecha, length(fecha) - 3), " +
+                    "substr(fecha, instr(fecha, '/') + 1, length(fecha) - instr(fecha, '/') - 5), " +
+                    "substr(fecha, 1, instr(fecha, '/') - 1)) WHERE instr(fecha, '/') > 0");
+        }
+    };
+
+    public static synchronized BaseDeDatos getInstance(Context context) {
         if (INSTANCE == null) {
             INSTANCE = Room.databaseBuilder(
                             context.getApplicationContext(),
                             BaseDeDatos.class,
                             "torneo.db"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build();
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build();
         }
 
         return INSTANCE;

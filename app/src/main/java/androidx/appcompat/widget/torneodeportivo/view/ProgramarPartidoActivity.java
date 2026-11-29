@@ -23,6 +23,9 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -36,9 +39,11 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
     private PartidoController partidoController;
     private List<Torneo> torneos = new ArrayList<>();
     private List<Jugador> jugadores = new ArrayList<>();
-    private List<Partido> partidos = new ArrayList<>();
-    private String fechaSeleccionada = "";
-    private String horaSeleccionada = "";
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("d/M/uuuu");
+    private LocalDate fechaSeleccionada;
+    private LocalTime horaSeleccionada;
+    private int torneoJugadoresCargados;
+    private boolean guardando;
     private ExecutorService io = Executors.newSingleThreadExecutor();
 
     @Override
@@ -64,6 +69,7 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
         tvListaPartidos = findViewById(R.id.tvListaPartidos);
         torneoController = new TorneoController(this);
         partidoController = new PartidoController(this);
+        btnProgramar.setEnabled(false);
         cargarTorneos();
         btnFecha.setOnClickListener(v -> seleccionarFecha());
         btnHora.setOnClickListener(v -> seleccionarHora());
@@ -86,9 +92,12 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
 
     private void cargarTorneos() {
         io.execute(() -> {
-            torneos = torneoController.listar();
+            List<Torneo> torneosCargados = torneoController.listar();
             runOnUiThread(() -> {
-
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                torneos = torneosCargados;
                 if (torneos.isEmpty()) {
                     Toast.makeText(this, "Primero debes crear un torneo", Toast.LENGTH_LONG).show();
                     finish();
@@ -109,14 +118,23 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
 
     private void cargarJugadoresInscritos() {
 
-        if (torneos.isEmpty()) {
+        Torneo torneo = torneoSeleccionado();
+        if (torneo == null) {
             return;
         }
-        Torneo torneo = torneos.get(spTorneo.getSelectedItemPosition());
+        torneoJugadoresCargados = 0;
+        jugadores = new ArrayList<>();
+        spJugador1.setAdapter(null);
+        spJugador2.setAdapter(null);
+        btnProgramar.setEnabled(false);
         io.execute(() -> {
-            jugadores = torneoController.listarInscritos(torneo.getId());
+            List<Jugador> inscritos = torneoController.listarInscritos(torneo.getId());
             runOnUiThread(() -> {
-
+                if (isDestroyed() || torneoSeleccionado() != torneo) {
+                    return;
+                }
+                jugadores = inscritos;
+                torneoJugadoresCargados = torneo.getId();
                 List<String> nombres = new ArrayList<>();
                 for (Jugador jugador : jugadores) {
                     nombres.add(jugador.getNombre());
@@ -125,10 +143,12 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                 spJugador1.setAdapter(adapter);
                 spJugador2.setAdapter(adapter);
-                if (jugadores.size() < 2) { btnProgramar.setEnabled(false);
+                actualizarBotonProgramar();
+                if (!torneo.admiteCrucesIndividuales()) {
+                    Toast.makeText(this, "La modalidad o el formato de este torneo aún no están disponibles",
+                            Toast.LENGTH_LONG).show();
+                } else if (jugadores.size() < 2) {
                     Toast.makeText(this, "Se necesitan al menos 2 jugadores inscritos", Toast.LENGTH_LONG).show();
-                } else {
-                    btnProgramar.setEnabled(true);
                 }
             });
         });
@@ -139,8 +159,8 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
         DatePickerDialog dialog = new DatePickerDialog(
                 this,
                 (view, year, month, day) -> {
-                    fechaSeleccionada = day + "/" + (month + 1) + "/" + year;
-                    tvFecha.setText("Fecha: " + fechaSeleccionada);
+                    fechaSeleccionada = LocalDate.of(year, month + 1, day);
+                    tvFecha.setText("Fecha: " + fechaSeleccionada.format(FORMATO_FECHA));
                 },
                 calendario.get(Calendar.YEAR),
                 calendario.get(Calendar.MONTH),
@@ -154,15 +174,7 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
         TimePickerDialog dialog = new TimePickerDialog(
                 this,
                 (view, hour, minute) -> {
-                    String h = String.valueOf(hour);
-                    String m = String.valueOf(minute);
-                    if (hour < 10) {
-                        h = "0" + hour;
-                    }
-                    if (minute < 10) {
-                        m = "0" + minute;
-                    }
-                    horaSeleccionada = h + ":" + m;
+                    horaSeleccionada = LocalTime.of(hour, minute);
                     tvHora.setText("Hora: " + horaSeleccionada);
                 },
                 calendario.get(Calendar.HOUR_OF_DAY),
@@ -172,56 +184,76 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    private Torneo torneoSeleccionado() {
+        int posicion = spTorneo.getSelectedItemPosition();
+        return posicion >= 0 && posicion < torneos.size() ? torneos.get(posicion) : null;
+    }
+
+    private void actualizarBotonProgramar() {
+        Torneo torneo = torneoSeleccionado();
+        btnProgramar.setEnabled(!guardando && torneo != null && torneo.admiteCrucesIndividuales()
+                && torneo.getId() == torneoJugadoresCargados && jugadores.size() >= 2);
+    }
+
     private void programarPartido() {
-        if (torneos.isEmpty() || jugadores.size() < 2) {
-            Toast.makeText(this, "No hay suficientes jugadores", Toast.LENGTH_SHORT).show();
+        actualizarBotonProgramar();
+        if (!btnProgramar.isEnabled()) {
             return;
         }
 
-        Torneo torneo = torneos.get(spTorneo.getSelectedItemPosition());
-        Jugador jugador1 = jugadores.get(spJugador1.getSelectedItemPosition());
-        Jugador jugador2 = jugadores.get(spJugador2.getSelectedItemPosition());
-        String error = partidoController.validarPartido(
-                torneo.getId(),
-                jugador1.getId(),
-                jugador2.getId(),
-                fechaSeleccionada,
-                horaSeleccionada
-        );
-
-        if (error != null) {
-            Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+        Torneo torneo = torneoSeleccionado();
+        int posicion1 = spJugador1.getSelectedItemPosition();
+        int posicion2 = spJugador2.getSelectedItemPosition();
+        if (posicion1 < 0 || posicion2 < 0 || posicion1 >= jugadores.size() || posicion2 >= jugadores.size()) {
             return;
         }
+        int jugador1Id = jugadores.get(posicion1).getId();
+        int jugador2Id = jugadores.get(posicion2).getId();
+        LocalDate fecha = fechaSeleccionada;
+        LocalTime hora = horaSeleccionada;
 
-        btnProgramar.setEnabled(false);
+        guardando = true;
+        actualizarBotonProgramar();
         io.execute(() -> {
-            Partido partido = new Partido(
-                    torneo.getId(),
-                    jugador1.getId(),
-                    jugador2.getId(),
-                    fechaSeleccionada,
-                    horaSeleccionada,
-                    "Programado"
-            );
-
-            partidoController.insertar(partido);
-            runOnUiThread(() -> {Toast.makeText(this, "Partido programado correctamente", Toast.LENGTH_SHORT).show();
-                btnProgramar.setEnabled(true);
-                cargarPartidos();
+            String mensaje;
+            boolean programado;
+            try {
+                String error = partidoController.programar(torneo.getId(), jugador1Id, jugador2Id, fecha, hora);
+                programado = error == null;
+                mensaje = programado ? "Partido programado correctamente" : error;
+            } catch (RuntimeException e) {
+                programado = false;
+                mensaje = "No se pudo guardar el partido";
+                android.util.Log.e("ProgramarPartido", mensaje, e);
+            }
+            String mensajeFinal = mensaje;
+            boolean recargar = programado;
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                guardando = false;
+                actualizarBotonProgramar();
+                Toast.makeText(this, mensajeFinal, Toast.LENGTH_SHORT).show();
+                if (recargar && torneoSeleccionado() == torneo) {
+                    cargarPartidos();
+                }
             });
         });
     }
 
     private void cargarPartidos() {
-        if (torneos.isEmpty()) {
+        Torneo torneo = torneoSeleccionado();
+        if (torneo == null) {
             return;
         }
-        Torneo torneo = torneos.get(spTorneo.getSelectedItemPosition());
         io.execute(() -> {
-            partidos = partidoController.listarPorTorneo(torneo.getId());
+            List<Partido> partidos = partidoController.listarPorTorneo(torneo.getId());
             List<Jugador> todosJugadores = torneoController.listarJugadores();
             runOnUiThread(() -> {
+                if (isDestroyed() || torneoSeleccionado() != torneo) {
+                    return;
+                }
                 if (partidos.isEmpty()) {
                     tvListaPartidos.setText("No hay partidos programados");
                     return;
@@ -238,7 +270,7 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
                     );
 
                     texto += (i + 1) + ". " + nombre1 + " vs " + nombre2
-                            + "\nFecha: " + partido.getFecha()
+                            + "\nFecha: " + LocalDate.parse(partido.getFecha()).format(FORMATO_FECHA)
                             + "\nHora: " + partido.getHora()
                             + "\nEstado: " + partido.getEstado()
                             + "\n\n";

@@ -7,6 +7,9 @@ import androidx.room.Query;
 import java.util.List;
 @Dao
 public interface InscripcionDao {
+    @Query("SELECT EXISTS(SELECT 1 FROM inscripciones WHERE jugadorId = :jugadorId)")
+    boolean tieneJugador(int jugadorId);
+
     @Insert
     void insertar(Inscripcion inscripcion);
     @Query("SELECT * FROM inscripciones WHERE torneoId = :torneoId")
