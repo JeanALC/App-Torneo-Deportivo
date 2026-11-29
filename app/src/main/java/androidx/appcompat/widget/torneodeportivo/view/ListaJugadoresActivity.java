@@ -3,6 +3,7 @@ package androidx.appcompat.widget.torneodeportivo.view;
 
 import android.widget.Toast;
 import android.os.Bundle;
+import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
 
@@ -44,10 +45,16 @@ public class ListaJugadoresActivity extends AppCompatActivity {
             List<Jugador> lista = jugadorController.listar();
             runOnUiThread(() -> {
                 tvVacio.setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
-                rv.setAdapter(new JugadorAdapter(lista, this::confirmarEliminar));
+                rv.setAdapter(new JugadorAdapter(lista, this::editarJugador, this::confirmarEliminar));
             });
         });
     }
+    private void editarJugador(Jugador jugador) {
+        Intent intent = new Intent(this, JugadorActivity.class);
+        intent.putExtra(JugadorActivity.EXTRA_JUGADOR_ID, jugador.getId());
+        startActivity(intent);
+    }
+
     private void confirmarEliminar(Jugador j) {
         new AlertDialog.Builder(this).setTitle("Eliminar jugador").setMessage("¿Eliminar a " + j.getNombre() + "?").setPositiveButton("Eliminar", (d, w) -> io.execute(() -> {
                     boolean eliminado = jugadorController.eliminar(j);
@@ -58,7 +65,7 @@ public class ListaJugadoresActivity extends AppCompatActivity {
                         if (eliminado) {
                             cargar();
                         } else {
-                            Toast.makeText(this, "El jugador tiene inscripciones o partidos asociados", Toast.LENGTH_LONG).show();
+                            Toast.makeText(this, "El jugador tiene inscripciones, partidos o equipos asociados", Toast.LENGTH_LONG).show();
                         }
                     });
                 })).setNegativeButton("Cancelar", null).show();

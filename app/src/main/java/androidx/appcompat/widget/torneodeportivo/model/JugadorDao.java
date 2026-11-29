@@ -10,6 +10,8 @@ import java.util.List;
 
 @Dao
 public interface JugadorDao {
+    @Query("SELECT id, nombre FROM jugadores ORDER BY nombre, id")
+    List<Competidor> competidores();
     @Insert
     void insertar(Jugador jugador);
     @Query("SELECT * FROM jugadores")
@@ -18,7 +20,7 @@ public interface JugadorDao {
     Jugador buscarPorId(int id);
 
     @Update
-    void actualizar(Jugador jugador);
+    int actualizar(Jugador jugador);
     @Delete
     void eliminar(Jugador jugador);
 }

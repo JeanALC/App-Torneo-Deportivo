@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">TorneoDeportivo</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="editar_jugador">Editar jugador</string>
+    <string name="editar_torneo">Editar torneo</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="cupo_participantes">Cantidad máxima de participantes</string>
+    <string name="cupo_equipos">Cantidad máxima de equipos</string>
 </resources>

@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Inscripción de jugadores"
+        android:text="Inscripciones al torneo"
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_marginBottom="20dp"/>
@@ -38,7 +38,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Seleccionar jugador"
+        android:text="Seleccionar participante"
         android:textStyle="bold"/>
 
     <Spinner
@@ -51,12 +51,12 @@
         android:id="@+id/btnInscribirJugador"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Inscribir jugador"/>
+        android:text="Inscribir participante"/>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Jugadores inscritos"
+        android:text="Participantes inscritos"
         android:textSize="20sp"
         android:textStyle="bold"
         android:layout_marginTop="20dp"
@@ -67,7 +67,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:text="No hay jugadores inscritos"
+        android:text="No hay participantes inscritos"
         android:textSize="16sp"
         android:padding="12dp"
         android:background="#FFFFFF"/>

@@ -1,22 +1,28 @@
-# App-Torneo-Deportivo
-La APP será para organizar torneos deportivos amateur entre amigos y equipos locales. Permitirá crear perfiles y equipos, inscribirlos en torneos, programar encuentros, registrar marcadores oficiales y publicar tablas de posiciones actualizadas automáticamente. Notificaciones de próximos partidos e historial de estadísticas por jugador.
+# App Torneo Deportivo
 
-# Tecnologías usadas
+Aplicación Android para organizar torneos deportivos amateur. La versión actual permite registrar jugadores, crear torneos individuales, inscribir participantes y programar encuentros.
 
-Se está usando Java como Lenguaje de Programación Base en Android Studio.
+## Tecnologías
 
-# Instrucciones de Instalación y ejecución
+Java, Android SDK, AndroidX RecyclerView y Room. El proyecto se compila con Gradle y se organiza en modelo, vista y controlador.
 
-Para poder ejecutar el proyecto, lo que tienes que hacer es lo siguiente, en orden.
-    1.  Copiar este link: https://github.com/JeanALC/App-Torneo-Deportivo 
-    2. Ve a tus archivos y elige cualquier parte de las carpetas donde lo quieras guardar.
-    3. Presiona click derecho en la parte blanca de la carpeta.
-    4. Elige la opción "Abrir en Terminal".
-    5. Ahí tienes que copiar lo siguiente: git clone https://github.com/JeanALC/App-Torneo-Deportivo 
-    6. Luego presionas la tecla "Enter" y esperas a que termine de clonarse el proyecto.
-    7. Abres la Aplicación de Android Studio y esperas a que cargue.
-    8. Luego vas a las 4 línes horizontales pequeñas que se encuentran al lado superior izquierdo de la aplicación y das un click.
-    9. Dentro de la primera Opción que aparece de forma Horizontal, debe de decir "File". Entras ahí.
-    10. Luego buscas la segunda opción que dice "New", luego dentro de eso eliges la opción "Import Project", y buscas la ubicación de la carpeta donde se clonó y le das en "Aceptar".
-    11. Esperas a que cargue las importaciones.
-    12. Luego vas a la parte superior, más o menos pasando la mitad de la parte superior debe de aparecer un botón que tenga el símbolo de Play de color verde. Cuando pasas el cursor sobre ese ícono debe de decir: Run 'app'. Das click en ese ícono, y tuy proyecto ya se está ejecutando. 
+## Instalación y ejecución
+
+1. Clona o descarga el repositorio con una cuenta que tenga acceso.
+2. Abre la carpeta del proyecto en Android Studio y espera a que termine la sincronización de Gradle. Instala la plataforma Android API 37 si Android Studio la solicita.
+3. Selecciona un emulador o conecta un dispositivo con Android 11 (API 30) o superior.
+4. Selecciona la configuración `app` y pulsa **Run**.
+5. Para probar el flujo, registra un jugador, abre la lista de jugadores y crea un torneo individual. Abre la lista de torneos para ver el torneo guardado.
+
+## Módulos terminados y comprobados para el Hito 2
+
+| Módulo | Peso | Evidencia |
+| --- | --- | --- |
+| Registro de jugadores | 10% | [Formulario de registro](Evidencias/Capturas/09_registro_jugador_hito2.png) |
+| Lista de jugadores | 10% | [Jugador registrado en la lista](Evidencias/Capturas/10_lista_jugadores_hito2.png) |
+| Registro de torneos | 10% | [Torneo registrado](Evidencias/Capturas/11_registro_torneo_hito2.png) |
+
+**Avance comprobado del Hito 2: 30%.** Se verificó en el emulador que el jugador y el torneo siguieran disponibles después de reiniciar la aplicación.
+
+- [Plan de avance](PLAN_DE_AVANCE.docx)
+- [Bitácora de desarrollo](BITACORA.docx)

@@ -39,14 +39,15 @@ public class JugadorController {
         return db.jugadorDao().buscarPorId(id);
     }
 
-    public void actualizar(Jugador jugador) {
-        db.jugadorDao().actualizar(jugador);
+    public boolean actualizar(Jugador jugador) {
+        return db.jugadorDao().actualizar(jugador) > 0;
     }
 
     public boolean eliminar(Jugador jugador) {
         return db.runInTransaction(() -> {
             if (db.inscripcionDao().tieneJugador(jugador.getId())
-                    || db.partidoDao().tieneJugador(jugador.getId())) {
+                    || db.partidoDao().tieneJugador(jugador.getId())
+                    || db.equipoDao().contieneJugador(jugador.getId())) {
                 return false;
             }
             db.jugadorDao().eliminar(jugador);

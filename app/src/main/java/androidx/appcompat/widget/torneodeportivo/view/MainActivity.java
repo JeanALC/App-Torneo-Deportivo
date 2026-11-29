@@ -37,6 +37,9 @@ public class MainActivity extends AppCompatActivity {
         btn4 = findViewById(R.id.b_guardarListaJugadores);
         btn5 = findViewById(R.id.btnInscribirJugadores);
         btn6 = findViewById(R.id.btnProgramarPartidos);
+        findViewById(R.id.btn_equipos).setOnClickListener(v -> startActivity(new Intent(this, EquiposActivity.class)));
+        findViewById(R.id.btn_posiciones).setOnClickListener(v -> startActivity(new Intent(this, PosicionesActivity.class)));
+        findViewById(R.id.btn_estadisticas).setOnClickListener(v -> startActivity(new Intent(this, HistorialActivity.class)));
 
 
         Toolbar toolbar = findViewById(R.id.mitoolbar);
