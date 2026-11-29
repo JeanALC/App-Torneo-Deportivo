@@ -41,11 +41,19 @@ public class TorneoController {
         return null;
     }
 
-    public String validarInscripcion(int torneoId, int jugadorId) {
+    private String validarInscripcion(int torneoId, int jugadorId) {
         Torneo torneo = db.torneoDao().buscarPorId(torneoId);
 
         if (torneo == null) {
             return "El torneo no existe";
+        }
+
+        if (!torneo.admiteCrucesIndividuales()) {
+            return "Este torneo tiene una modalidad o un formato aún no disponible";
+        }
+
+        if (db.jugadorDao().buscarPorId(jugadorId) == null) {
+            return "El jugador ya no existe";
         }
 
         int inscritos = db.inscripcionDao().contarInscritos(torneoId);
@@ -63,9 +71,15 @@ public class TorneoController {
         return null;
     }
 
-    public void inscribirJugador(int torneoId, int jugadorId) {
-        Inscripcion inscripcion = new Inscripcion(torneoId, jugadorId);
-        db.inscripcionDao().insertar(inscripcion);
+    public String inscribirJugador(int torneoId, int jugadorId) {
+        return db.runInTransaction(() -> {
+            String error = validarInscripcion(torneoId, jugadorId);
+            if (error != null) {
+                return error;
+            }
+            db.inscripcionDao().insertar(new Inscripcion(torneoId, jugadorId));
+            return null;
+        });
     }
 
     public List<Jugador> listarInscritos(int torneoId) {

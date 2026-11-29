@@ -14,16 +14,14 @@ import java.util.List;
 public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHolder> {
 
     private List<Jugador> lista;
-    private OnClickJugador listenerEditar;
     private OnClickJugador listenerEliminar;
 
     public interface OnClickJugador {
         void onClick(Jugador jugador);
     }
 
-    public JugadorAdapter(List<Jugador> lista, OnClickJugador listenerEditar, OnClickJugador listenerEliminar) {
+    public JugadorAdapter(List<Jugador> lista, OnClickJugador listenerEliminar) {
         this.lista = lista;
-        this.listenerEditar = listenerEditar;
         this.listenerEliminar = listenerEliminar;
     }
 
@@ -41,7 +39,9 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHold
 
         holder.tvNombre.setText(jugador.getNombre());
         holder.tvCorreo.setText(jugador.getCorreo());
+        holder.tvCorreo.setVisibility(jugador.getCorreo() == null || jugador.getCorreo().isEmpty() ? View.GONE : View.VISIBLE);
         holder.tvPosicion.setText("Posición: " + jugador.getPosicion());
+        holder.tvPosicion.setVisibility(jugador.getPosicion() == null || jugador.getPosicion().isEmpty() ? View.GONE : View.VISIBLE);
         holder.tvCapitan.setText(
                 jugador.isCapitan() ? "Capitán: Sí" : "Capitán: No"
         );
@@ -49,12 +49,6 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHold
         holder.tvDisponibilidad.setText(
                 jugador.isDisponible() ? "Disponible" : "No disponible"
         );
-
-        holder.itemView.setOnClickListener(v -> {
-            if (listenerEditar != null) {
-                listenerEditar.onClick(jugador);
-            }
-        });
 
         holder.btnEliminar.setOnClickListener(v -> {
             if (listenerEliminar != null) {

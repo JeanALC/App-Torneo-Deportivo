@@ -7,7 +7,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -103,12 +102,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if(item.getTitle().equals("Settings")){
-            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
-        }
-        if(item.getTitle().equals("Exit")){
-            Intent i = new Intent(MainActivity.this, MainActivity.class);
-            startActivity(i);
+        if (item.getItemId() == R.id.action_exit) {
+            finishAffinity();
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }

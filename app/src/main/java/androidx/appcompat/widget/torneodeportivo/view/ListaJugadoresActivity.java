@@ -1,7 +1,7 @@
 
 package androidx.appcompat.widget.torneodeportivo.view;
 
-import android.content.Intent;
+import android.widget.Toast;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -10,7 +10,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.torneodeportivo.R;
 import androidx.appcompat.widget.torneodeportivo.adapter.JugadorAdapter;
-import androidx.appcompat.widget.torneodeportivo.model.BaseDeDatos;
 import androidx.appcompat.widget.torneodeportivo.model.Jugador;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -45,22 +44,28 @@ public class ListaJugadoresActivity extends AppCompatActivity {
             List<Jugador> lista = jugadorController.listar();
             runOnUiThread(() -> {
                 tvVacio.setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
-                rv.setAdapter(new JugadorAdapter(
-                        lista,
-                        j -> {
-                            Intent i = new Intent(this, JugadorActivity.class);
-                            i.putExtra("id_jugador", j.getId());
-                            startActivity(i);
-                        },
-                        j -> confirmarEliminar(j)
-                ));
+                rv.setAdapter(new JugadorAdapter(lista, this::confirmarEliminar));
             });
         });
     }
     private void confirmarEliminar(Jugador j) {
         new AlertDialog.Builder(this).setTitle("Eliminar jugador").setMessage("¿Eliminar a " + j.getNombre() + "?").setPositiveButton("Eliminar", (d, w) -> io.execute(() -> {
-                    jugadorController.eliminar(j);
-                    runOnUiThread(this::cargar);
+                    boolean eliminado = jugadorController.eliminar(j);
+                    runOnUiThread(() -> {
+                        if (isDestroyed() || isFinishing()) {
+                            return;
+                        }
+                        if (eliminado) {
+                            cargar();
+                        } else {
+                            Toast.makeText(this, "El jugador tiene inscripciones o partidos asociados", Toast.LENGTH_LONG).show();
+                        }
+                    });
                 })).setNegativeButton("Cancelar", null).show();
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        io.shutdown();
     }
 }

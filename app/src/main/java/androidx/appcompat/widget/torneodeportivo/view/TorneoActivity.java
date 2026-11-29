@@ -3,13 +3,11 @@ package androidx.appcompat.widget.torneodeportivo.view;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.torneodeportivo.R;
@@ -29,7 +27,6 @@ public class TorneoActivity extends AppCompatActivity {
     private EditText etNombreTorneo, etMaxParticipantes;
     private Spinner spDeporte, spModalidad, spFormato;
     private DatePicker dpFechaInicio;
-    private TextView lblMaxParticipantes;
     private Button btnGuardarTorneo;
     private TorneoController torneoController;
     private ExecutorService io = Executors.newSingleThreadExecutor();
@@ -53,31 +50,17 @@ public class TorneoActivity extends AppCompatActivity {
         spModalidad = findViewById(R.id.sp_modalidad);
         spFormato = findViewById(R.id.sp_formato);
         dpFechaInicio = findViewById(R.id.dp_fechaInicio);
-        lblMaxParticipantes = findViewById(R.id.lbl_maxParticipantes);
         btnGuardarTorneo = findViewById(R.id.btn_guardarTorneo);
 
         configurarSpinners();
 
-        spModalidad.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (position == 0) {
-                    lblMaxParticipantes.setText("Cantidad máxima de participantes");
-                } else {
-                    lblMaxParticipantes.setText("Cantidad máxima de equipos");
-                }
-            }
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
-        });
         btnGuardarTorneo.setOnClickListener(v -> guardarTorneo());
     }
 
     private void configurarSpinners() {
         String[] deportes = {"Fútbol", "Básquetbol", "Vóley", "Otro"};
-        String[] modalidades = {"Individual", "Equipos"};
-        String[] formatos = {"Todos contra todos", "Eliminación directa"};
+        String[] modalidades = {"Individual"};
+        String[] formatos = {"Todos contra todos"};
         ArrayAdapter<String> adapterDeporte = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, deportes);
         ArrayAdapter<String> adapterModalidad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, modalidades);
         ArrayAdapter<String> adapterFormato = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, formatos);
@@ -105,7 +88,7 @@ public class TorneoActivity extends AppCompatActivity {
         int dia = dpFechaInicio.getDayOfMonth();
         int mes = dpFechaInicio.getMonth() + 1;
         int anio = dpFechaInicio.getYear();
-        String fecha = String.format(Locale.getDefault(), "%04d-%02d-%02d", anio, mes, dia);
+        String fecha = String.format(Locale.ROOT, "%04d-%02d-%02d", anio, mes, dia);
         int cantidad = Integer.parseInt(maximo);
         Torneo torneo = new Torneo(nombre, deporte, modalidad, formato, fecha, cantidad);
         btnGuardarTorneo.setEnabled(false);
