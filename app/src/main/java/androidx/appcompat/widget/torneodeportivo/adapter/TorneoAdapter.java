@@ -4,6 +4,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Button;
+import java.util.function.Consumer;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.torneodeportivo.R;
 import androidx.appcompat.widget.torneodeportivo.model.Torneo;
@@ -11,10 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class TorneoAdapter extends RecyclerView.Adapter<TorneoAdapter.TorneoViewHolder> {
-    private List<Torneo> listaTorneos;
+    private final List<Torneo> listaTorneos;
+    private final Consumer<Torneo> editar;
+    private final Consumer<Torneo> eliminar;
 
-    public TorneoAdapter(List<Torneo> listaTorneos) {
+    public TorneoAdapter(List<Torneo> listaTorneos, Consumer<Torneo> editar, Consumer<Torneo> eliminar) {
         this.listaTorneos = listaTorneos;
+        this.editar = editar;
+        this.eliminar = eliminar;
     }
 
     @NonNull
@@ -32,8 +38,10 @@ public class TorneoAdapter extends RecyclerView.Adapter<TorneoAdapter.TorneoView
         holder.tvModalidad.setText("Modalidad: " + torneo.getModalidad());
         holder.tvFormato.setText("Formato: " + torneo.getFormato());
         holder.tvFecha.setText("Fecha de inicio: " + torneo.getFechaInicio());
-        String cantidad = torneo.getModalidad().equals("Equipos") ? "Máximo de equipos: " : "Máximo de participantes: ";
+        String cantidad = "Equipos".equals(torneo.getModalidad()) ? "Máximo de equipos: " : "Máximo de participantes: ";
         holder.tvCantidad.setText(cantidad + torneo.getMaxParticipantes());
+        holder.btnEditar.setOnClickListener(v -> editar.accept(torneo));
+        holder.btnEliminar.setOnClickListener(v -> eliminar.accept(torneo));
     }
 
     @Override
@@ -43,6 +51,8 @@ public class TorneoAdapter extends RecyclerView.Adapter<TorneoAdapter.TorneoView
 
     public static class TorneoViewHolder extends RecyclerView.ViewHolder {
         TextView tvNombre, tvDeporte, tvModalidad, tvFormato, tvFecha, tvCantidad;
+        Button btnEditar, btnEliminar;
+
         public TorneoViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNombre = itemView.findViewById(R.id.tvNombreTorneo);
@@ -50,6 +60,8 @@ public class TorneoAdapter extends RecyclerView.Adapter<TorneoAdapter.TorneoView
             tvModalidad = itemView.findViewById(R.id.tvModalidadTorneo);
             tvFormato = itemView.findViewById(R.id.tvFormatoTorneo);
             tvFecha = itemView.findViewById(R.id.tvFechaTorneo);
+            btnEditar = itemView.findViewById(R.id.btnEditarTorneo);
+            btnEliminar = itemView.findViewById(R.id.btnEliminarTorneo);
             tvCantidad = itemView.findViewById(R.id.tvCantidadTorneo);
         }
     }

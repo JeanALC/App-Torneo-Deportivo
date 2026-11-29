@@ -28,6 +28,11 @@ import java.util.concurrent.Executors;
 import androidx.appcompat.widget.torneodeportivo.controller.JugadorController;
 
 public class JugadorActivity extends AppCompatActivity {
+    public static final String EXTRA_JUGADOR_ID = "id_jugador";
+    private static final String ESTADO_CARGADO = "jugador_cargado";
+
+    private int jugadorId;
+    private boolean jugadorCargado;
 
     private EditText etNombre, etCorreo;
     private Spinner spPosicion;
@@ -73,6 +78,59 @@ public class JugadorActivity extends AppCompatActivity {
         btnGuardar = findViewById(R.id.btn_guardarJugador);
         spPosicion.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, posiciones));
         btnGuardar.setOnClickListener(v -> guardarJugador());
+        jugadorId = getIntent().getIntExtra(EXTRA_JUGADOR_ID, 0);
+        if (getIntent().hasExtra(EXTRA_JUGADOR_ID)) {
+            cargarJugador(savedInstanceState != null && savedInstanceState.getBoolean(ESTADO_CARGADO));
+        }
+    }
+
+    private void cargarJugador(boolean restaurandoFormulario) {
+        ((android.widget.TextView) findViewById(R.id.tv_TituloFormulario)).setText(R.string.editar_jugador);
+        btnGuardar.setText(R.string.guardar_cambios);
+        btnGuardar.setEnabled(false);
+        io.execute(() -> {
+            try {
+                Jugador jugador = jugadorController.buscarPorId(jugadorId);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    if (jugador == null) {
+                        Toast.makeText(this, "El jugador ya no existe", Toast.LENGTH_SHORT).show();
+                        finish();
+                        return;
+                    }
+                    if (!restaurandoFormulario) {
+                        etNombre.setText(jugador.getNombre());
+                        etCorreo.setText(jugador.getCorreo());
+                        for (int i = 1; i < posiciones.length; i++) {
+                            if (posiciones[i].equals(jugador.getPosicion())) {
+                                spPosicion.setSelection(i);
+                                break;
+                            }
+                        }
+                        cbCapitan.setChecked(jugador.isCapitan());
+                        rgDisponibilidad.check(jugador.isDisponible() ? R.id.rb_disponible : R.id.rb_NoDisponible);
+                    }
+                    jugadorCargado = true;
+                    btnGuardar.setEnabled(true);
+                });
+            } catch (RuntimeException e) {
+                android.util.Log.e("JugadorActivity", "Error al cargar el jugador", e);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, "No se pudo cargar el jugador", Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                });
+            }
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(ESTADO_CARGADO, jugadorCargado);
     }
 
     private void guardarJugador() {
@@ -92,13 +150,31 @@ public class JugadorActivity extends AppCompatActivity {
         boolean disponible = checkedId != R.id.rb_NoDisponible;
 
         Jugador jugador = new Jugador(nombre, correo, posicion, capitan, disponible);
+        boolean editando = jugadorCargado;
+        if (editando) {
+            jugador.setId(jugadorId);
+        }
         btnGuardar.setEnabled(false);
         io.execute(() -> {
 
             try {
-                jugadorController.insertar(jugador);
+                if (editando) {
+                    boolean actualizado = jugadorController.actualizar(jugador);
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(this, actualizado ? "Jugador actualizado" : "El jugador ya no existe",
+                                    Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+                    });
+                    return;
+                }
 
+                jugadorController.insertar(jugador);
                 runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
                     Toast.makeText(this, "Jugador registrado correctamente", Toast.LENGTH_SHORT).show();
                     limpiarFormulario();
                     btnGuardar.setEnabled(true);
@@ -108,8 +184,10 @@ public class JugadorActivity extends AppCompatActivity {
 
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    btnGuardar.setEnabled(true);
-                    Toast.makeText(this, "Error al registrar: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    if (!isFinishing() && !isDestroyed()) {
+                        btnGuardar.setEnabled(true);
+                        Toast.makeText(this, "No se pudo guardar el jugador", Toast.LENGTH_LONG).show();
+                    }
                 });
             }
         });

@@ -34,7 +34,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Jugador 1"
+            android:text="Participante 1"
             android:textStyle="bold"/>
 
         <Spinner
@@ -46,7 +46,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Jugador 2"
+            android:text="Participante 2"
             android:textStyle="bold"/>
 
         <Spinner
@@ -91,20 +91,23 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Partidos programados"
+            android:text="Partidos del torneo"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"/>
 
-        <TextView
+        <Button
+            android:id="@+id/btnActivarAvisos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Activar recordatorios" />
+
+        <LinearLayout
             android:id="@+id/tvListaPartidos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No hay partidos programados"
-            android:textSize="16sp"
-            android:padding="12dp"
-            android:background="#FFFFFF"/>
+            android:orientation="vertical" />
 
     </LinearLayout>
 </ScrollView>

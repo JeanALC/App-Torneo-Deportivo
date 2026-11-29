@@ -51,5 +51,27 @@
             android:layout_height="wrap_content"
             android:text="Cantidad máxima:"/>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnEditarTorneo"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/editar"
+                android:textColor="#228B22"/>
+
+            <Button
+                android:id="@+id/btnEliminarTorneo"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/eliminar"
+                android:textColor="#B3261E" />
+        </LinearLayout>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

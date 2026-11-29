@@ -1,6 +1,9 @@
 package androidx.appcompat.widget.torneodeportivo.view;
 
 import android.os.Bundle;
+import android.content.Intent;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -40,6 +43,11 @@ public class ListaTorneosActivity extends AppCompatActivity {
         tvVacio = findViewById(R.id.tvVacioTorneos);
         torneoController = new TorneoController(this);
         rvTorneos.setLayoutManager(new LinearLayoutManager(this));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         cargarTorneos();
     }
 
@@ -55,7 +63,7 @@ public class ListaTorneosActivity extends AppCompatActivity {
                     } else {
                         tvVacio.setVisibility(View.GONE);
                         rvTorneos.setVisibility(View.VISIBLE);
-                        rvTorneos.setAdapter(new TorneoAdapter(lista));
+                        rvTorneos.setAdapter(new TorneoAdapter(lista, this::editarTorneo, this::confirmarEliminar));
                     }
                 });
             } catch (Exception e) {
@@ -65,6 +73,39 @@ public class ListaTorneosActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    private void editarTorneo(Torneo torneo) {
+        Intent intent = new Intent(this, TorneoActivity.class);
+        intent.putExtra(TorneoActivity.EXTRA_TORNEO_ID, torneo.getId());
+        startActivity(intent);
+    }
+
+    private void confirmarEliminar(Torneo torneo) {
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar torneo")
+                .setMessage("¿Eliminar «" + torneo.getNombre() + "»?")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton(R.string.eliminar, (dialog, which) -> io.execute(() -> {
+                    String resultado;
+                    try {
+                        resultado = torneoController.eliminar(torneo.getId());
+                    } catch (RuntimeException e) {
+                        android.util.Log.e("ListaTorneos", "Error al eliminar el torneo", e);
+                        resultado = "No se pudo eliminar el torneo";
+                    }
+                    String error = resultado;
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        Toast.makeText(this, error == null ? "Torneo eliminado" : error, Toast.LENGTH_SHORT).show();
+                        if (error == null) {
+                            cargarTorneos();
+                        }
+                    });
+                }))
+                .show();
     }
 
     @Override

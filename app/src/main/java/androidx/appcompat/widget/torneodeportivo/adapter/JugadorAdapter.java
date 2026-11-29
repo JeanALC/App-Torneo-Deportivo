@@ -14,14 +14,16 @@ import java.util.List;
 public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHolder> {
 
     private List<Jugador> lista;
-    private OnClickJugador listenerEliminar;
+    private final OnClickJugador listenerEditar;
+    private final OnClickJugador listenerEliminar;
 
     public interface OnClickJugador {
         void onClick(Jugador jugador);
     }
 
-    public JugadorAdapter(List<Jugador> lista, OnClickJugador listenerEliminar) {
+    public JugadorAdapter(List<Jugador> lista, OnClickJugador listenerEditar, OnClickJugador listenerEliminar) {
         this.lista = lista;
+        this.listenerEditar = listenerEditar;
         this.listenerEliminar = listenerEliminar;
     }
 
@@ -50,11 +52,8 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHold
                 jugador.isDisponible() ? "Disponible" : "No disponible"
         );
 
-        holder.btnEliminar.setOnClickListener(v -> {
-            if (listenerEliminar != null) {
-                listenerEliminar.onClick(jugador);
-            }
-        });
+        holder.btnEditar.setOnClickListener(v -> listenerEditar.onClick(jugador));
+        holder.btnEliminar.setOnClickListener(v -> listenerEliminar.onClick(jugador));
     }
 
     @Override
@@ -68,7 +67,7 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHold
         TextView tvPosicion;
         TextView tvCapitan;
         TextView tvDisponibilidad;
-        Button btnEliminar;
+        Button btnEditar, btnEliminar;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -78,6 +77,7 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.ViewHold
             tvPosicion = itemView.findViewById(R.id.tv_posicion);
             tvCapitan = itemView.findViewById(R.id.tv_capitan);
             tvDisponibilidad = itemView.findViewById(R.id.tv_disponibilidad);
+            btnEditar = itemView.findViewById(R.id.btnEditarJugador);
             btnEliminar = itemView.findViewById(R.id.btnEliminarJugador);
         }
     }

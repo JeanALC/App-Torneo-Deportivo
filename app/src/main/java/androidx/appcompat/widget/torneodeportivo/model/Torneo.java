@@ -40,8 +40,17 @@ public class Torneo {
         return deporte;
     }
 
-    public boolean admiteCrucesIndividuales() {
-        return "Individual".equals(modalidad) && "Todos contra todos".equals(formato);
+    @Override
+    public String toString() {
+        return nombre;
+    }
+
+    public boolean esPorEquipos() {
+        return "Equipos".equals(modalidad);
+    }
+
+    public boolean admiteCompetencia() {
+        return "Todos contra todos".equals(formato) && ("Individual".equals(modalidad) || esPorEquipos());
     }
 
     public String getModalidad() {

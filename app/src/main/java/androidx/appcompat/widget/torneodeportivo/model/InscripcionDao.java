@@ -7,6 +7,9 @@ import androidx.room.Query;
 import java.util.List;
 @Dao
 public interface InscripcionDao {
+    @Query("SELECT jugadores.id, jugadores.nombre FROM jugadores JOIN inscripciones "
+            + "ON jugadores.id = inscripciones.jugadorId WHERE torneoId = :torneoId ORDER BY nombre, jugadores.id")
+    List<Competidor> competidores(int torneoId);
     @Query("SELECT EXISTS(SELECT 1 FROM inscripciones WHERE jugadorId = :jugadorId)")
     boolean tieneJugador(int jugadorId);
 

@@ -163,7 +163,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Cantidad máxima de equipos"
+            android:text="@string/cupo_participantes"
             android:textColor="#333333"
             android:textStyle="bold"
             android:textSize="14sp"
