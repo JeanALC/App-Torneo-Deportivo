@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="clases-dominio" name="Diagrama de Clase">
+    <mxGraphModel dx="1350" dy="870" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="2018" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="Diagrama de clases del dominio" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="84" y="27" width="900" height="32" />
+        </mxCell>
+        <mxCell id="subtitulo" value="App Torneo Deportivo" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#48647B;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="85" y="65" width="900" height="22" />
+        </mxCell>
+        <mxCell id="Jugador" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="110" y="108" width="375" height="481" />
+        </mxCell>
+        <mxCell id="Jugador-titulo" value="Jugador" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Jugador-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Jugador-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="0" y="178" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-1" value="− id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-2" value="− nombre: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-3" value="− correo: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="88" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-4" value="− posicion: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="109" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-5" value="− capitan: boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="130" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-atributo-6" value="− disponible: boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="151" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-1" value="+ Jugador(nombre: String, correo: String, posicion:&lt;br&gt;String, capitan: boolean, disponible: boolean)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="184" width="355" height="39" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-2" value="+ getId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="223" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-3" value="+ setId(id: int): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="244" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-4" value="+ getNombre(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="265" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-5" value="+ setNombre(nombre: String): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="286" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-6" value="+ getCorreo(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="307" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-7" value="+ setCorreo(correo: String): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="328" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-8" value="+ getPosicion(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="349" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-9" value="+ setPosicion(posicion: String): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="370" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-10" value="+ isCapitan(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="391" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-11" value="+ setCapitan(capitan: boolean): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="412" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-12" value="+ isDisponible(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="433" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Jugador-metodo-13" value="+ setDisponible(disponible: boolean): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Jugador" connectable="0">
+          <mxGeometry as="geometry" x="10" y="454" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Integrante" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="572" y="108" width="375" height="127" />
+        </mxCell>
+        <mxCell id="Integrante-titulo" value="Integrante" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Integrante-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Integrante-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="0" y="94" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Integrante-atributo-1" value="+ equipoId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Integrante-atributo-2" value="+ jugadorId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Integrante-metodo-1" value="+ Integrante(equipoId: int, jugadorId: int)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Integrante" connectable="0">
+          <mxGeometry as="geometry" x="10" y="100" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Equipo" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="1034" y="108" width="375" height="127" />
+        </mxCell>
+        <mxCell id="Equipo-titulo" value="Equipo" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Equipo-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Equipo-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="94" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Equipo-atributo-1" value="+ id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Equipo-atributo-2" value="+ nombre: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Equipo-metodo-1" value="+ Equipo(nombre: String)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Equipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="100" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="110" y="620" width="375" height="232" />
+        </mxCell>
+        <mxCell id="Inscripcion-titulo" value="Inscripcion" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Inscripcion-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Inscripcion-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="0" y="115" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Inscripcion-atributo-1" value="− id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-atributo-2" value="− torneoId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-atributo-3" value="− jugadorId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="88" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-metodo-1" value="+ Inscripcion(torneoId: int, jugadorId: int)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="121" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-metodo-2" value="+ getId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="142" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-metodo-3" value="+ setId(id: int): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="163" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-metodo-4" value="+ getTorneoId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="184" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Inscripcion-metodo-5" value="+ getJugadorId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Inscripcion" connectable="0">
+          <mxGeometry as="geometry" x="10" y="205" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="572" y="620" width="375" height="499" />
+        </mxCell>
+        <mxCell id="Torneo-titulo" value="Torneo" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Torneo-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Torneo-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="199" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-1" value="− id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-2" value="− nombre: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-3" value="− deporte: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="88" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-4" value="− modalidad: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="109" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-5" value="− formato: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="130" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-6" value="− fechaInicio: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="151" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-atributo-7" value="− maxParticipantes: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="172" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-1" value="+ Torneo(nombre: String, deporte: String, modalidad:&lt;br&gt;String, formato: String, fechaInicio: String,&lt;br&gt;maxParticipantes: int)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="205" width="355" height="57" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-2" value="+ getId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="262" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-3" value="+ setId(id: int): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="283" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-4" value="+ getNombre(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="304" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-5" value="+ getDeporte(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="325" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-6" value="+ toString(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="346" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-7" value="+ esPorEquipos(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="367" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-8" value="+ admiteCompetencia(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="388" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-9" value="+ getModalidad(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="409" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-10" value="+ getFormato(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="430" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-11" value="+ getFechaInicio(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="451" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Torneo-metodo-12" value="+ getMaxParticipantes(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Torneo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="472" width="355" height="21" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="1034" y="620" width="375" height="127" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-titulo" value="InscripcionEquipo" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="0" y="94" width="375" height="1" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-atributo-1" value="+ torneoId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-atributo-2" value="+ equipoId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="InscripcionEquipo-metodo-1" value="+ InscripcionEquipo(torneoId: int, equipoId: int)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="InscripcionEquipo" connectable="0">
+          <mxGeometry as="geometry" x="10" y="100" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;container=1;collapsible=0;recursiveResize=0;rounded=0;strokeColor=#58758F;strokeWidth=1.4;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="572" y="1219" width="375" height="667" />
+        </mxCell>
+        <mxCell id="Partido-titulo" value="Partido" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#EAF2F9;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="1" y="1" width="373" height="38" />
+        </mxCell>
+        <mxCell id="Partido-division-1" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="0" y="40" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Partido-division-2" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;strokeColor=none;fillColor=#ABBAC8;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="0" y="304" width="375" height="1" />
+        </mxCell>
+        <mxCell id="Partido-atributo-1" value="− id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="46" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-2" value="− torneoId: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="67" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-3" value="− jugador1Id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="88" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-4" value="− jugador2Id: int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="109" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-5" value="− fecha: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="130" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-6" value="− hora: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="151" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-7" value="− estado: String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="172" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-8" value="+ equipo1Id: Integer" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="193" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-9" value="+ equipo2Id: Integer" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="214" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-10" value="+ marcador1: Integer" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="235" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-11" value="+ marcador2: Integer" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="256" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-atributo-12" value="+ avisoEnviado: Boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="277" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-1" value="+ Partido(torneoId: int, jugador1Id: int, jugador2Id: int,&lt;br&gt;fecha: String, hora: String, estado: String)" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="310" width="355" height="39" />
+        </mxCell>
+        <mxCell id="Partido-metodo-2" value="+ getId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="349" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-3" value="+ setId(id: int): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="370" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-4" value="+ getTorneoId(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="391" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-5" value="+ getJugador1Id(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="412" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-6" value="+ getJugador2Id(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="433" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-7" value="+ getFecha(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="454" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-8" value="+ getHora(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="475" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-9" value="+ getEstado(): String" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="496" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-10" value="+ esPorEquipos(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="517" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-11" value="+ finalizado(): boolean" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="538" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-12" value="+ lado1(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="559" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-13" value="+ lado2(): int" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="580" width="355" height="21" />
+        </mxCell>
+        <mxCell id="Partido-metodo-14" value="+ reprogramar(nuevaFecha: String, nuevaHora: String):&lt;br&gt;void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="601" width="355" height="39" />
+        </mxCell>
+        <mxCell id="Partido-metodo-15" value="+ setEstado(estado: String): void" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="Partido" connectable="0">
+          <mxGeometry as="geometry" x="10" y="640" width="355" height="21" />
+        </mxCell>
+        <mxCell id="jugador-integrante" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=1;exitY=0.1331;entryX=0;entryY=0.5039;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Jugador" target="Integrante" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="jugador-integrante-a" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="489" y="149" width="34" height="20" />
+        </mxCell>
+        <mxCell id="jugador-integrante-b" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="532" y="149" width="38" height="20" />
+        </mxCell>
+        <mxCell id="integrante-equipo" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=1;exitY=0.5039;entryX=0;entryY=0.5039;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Integrante" target="Equipo" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="integrante-equipo-a" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="951" y="149" width="34" height="20" />
+        </mxCell>
+        <mxCell id="integrante-equipo-b" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="994" y="149" width="38" height="20" />
+        </mxCell>
+        <mxCell id="jugador-inscripcion" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Jugador" target="Inscripcion" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="jugador-inscripcion-a" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="251.5" y="593" width="45" height="20" />
+        </mxCell>
+        <mxCell id="jugador-inscripcion-b" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="303.5" y="596" width="45" height="20" />
+        </mxCell>
+        <mxCell id="equipo-inscripcion-equipo" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Equipo" target="InscripcionEquipo" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="equipo-inscripcion-equipo-a" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1227.5" y="239" width="45" height="20" />
+        </mxCell>
+        <mxCell id="equipo-inscripcion-equipo-b" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1227.5" y="596" width="45" height="20" />
+        </mxCell>
+        <mxCell id="inscripcion-torneo" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=1;exitY=0.2629;entryX=0;entryY=0.1222;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Inscripcion" target="Torneo" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="inscripcion-torneo-a" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="489" y="658" width="34" height="20" />
+        </mxCell>
+        <mxCell id="inscripcion-torneo-b" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="532" y="658" width="38" height="20" />
+        </mxCell>
+        <mxCell id="torneo-inscripcion-equipo" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=1;exitY=0.1222;entryX=0;entryY=0.4803;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Torneo" target="InscripcionEquipo" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="torneo-inscripcion-equipo-a" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="951" y="658" width="34" height="20" />
+        </mxCell>
+        <mxCell id="torneo-inscripcion-equipo-b" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="994" y="658" width="38" height="20" />
+        </mxCell>
+        <mxCell id="torneo-partido" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Torneo" target="Partido" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="torneo-partido-a" value="1" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="765.5" y="1123" width="45" height="20" />
+        </mxCell>
+        <mxCell id="torneo-partido-b" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="765.5" y="1195" width="45" height="20" />
+        </mxCell>
+        <mxCell id="jugadores-del-partido" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=0;exitY=0.26;entryX=0;entryY=0.16;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Partido" target="Jugador" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="57" y="1392.42" />
+              <mxPoint x="57" y="184.96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="equipos-del-partido" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;strokeWidth=1.4;strokeColor=#496077;exitX=1;exitY=0.26;entryX=1;entryY=0.55;exitPerimeter=1;entryPerimeter=1;startArrow=none;endArrow=none;" edge="1" source="Partido" target="Equipo" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1462" y="1392.42" />
+              <mxPoint x="1462" y="177.85000000000002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jugadores-por-partido" value="0..2" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="65" y="161.96" width="44" height="20" />
+        </mxCell>
+        <mxCell id="partidos-por-jugador" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="524" y="1369.42" width="44" height="20" />
+        </mxCell>
+        <mxCell id="equipos-por-partido" value="0..2" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1409" y="154.85000000000002" width="44" height="20" />
+        </mxCell>
+        <mxCell id="partidos-por-equipo" value="0..*" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="950" y="1369.42" width="44" height="20" />
+        </mxCell>
+        <mxCell id="rol-jugadores" value="jugadores del partido" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fontSize=12;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="215" y="1366.42" width="200" height="20" />
+        </mxCell>
+        <mxCell id="rol-equipos" value="equipos del partido" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;align=center;fontSize=12;fillColor=#FFFFFF;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1094" y="1366.42" width="200" height="20" />
+        </mxCell>
+        <mxCell id="nota-fondo" value="" style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;shape=rectangle;rounded=0;fillColor=#F0F5F9;strokeColor=#ABBAC8;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="110" y="1918" width="1299" height="68" />
+        </mxCell>
+        <mxCell id="nota" value="{xor} Cada partido enfrenta a dos jugadores o a dos equipos, según la modalidad del torneo.&lt;br&gt;+ público · − privado. Las multiplicidades representan las relaciones del dominio." style="html=1;fontFamily=Segoe UI;fontColor=#172B40;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;whiteSpace=wrap;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="129" y="1926" width="1261" height="51" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uml-2" name="Diagrama de CU">
+    <mxGraphModel dx="1150" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Diagrama de casos de uso" style="fontFamily=Arial;fontSize=14;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="18" width="900" height="35" />
+        </mxCell>
+        <mxCell id="3" value="Sistema de torneos deportivos" style="fontFamily=Arial;fontSize=14;fontColor=#000000;swimlane;startSize=44;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="245" y="68" width="590" height="675" />
+        </mxCell>
+        <mxCell id="4" value="Organizador" style="fontFamily=Arial;fontSize=14;fontColor=#000000;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="57" y="338" width="97" height="120" />
+        </mxCell>
+        <mxCell id="5" value="Android" style="fontFamily=Arial;fontSize=14;fontColor=#000000;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="928" y="626" width="93" height="85" />
+        </mxCell>
+        <mxCell id="6" value="Gestionar jugadores" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="133" width="380" height="46" />
+        </mxCell>
+        <mxCell id="7" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="8" value="Crear equipos y consultar integrantes" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="197" width="380" height="46" />
+        </mxCell>
+        <mxCell id="9" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="10" value="Gestionar torneos" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="261" width="380" height="46" />
+        </mxCell>
+        <mxCell id="11" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="10">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="12" value="Inscribir jugadores o equipos" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="325" width="380" height="46" />
+        </mxCell>
+        <mxCell id="13" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="12">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="14" value="Programar o reprogramar partidos" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="389" width="380" height="46" />
+        </mxCell>
+        <mxCell id="15" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="14">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="16" value="Registrar o corregir resultados" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="453" width="380" height="46" />
+        </mxCell>
+        <mxCell id="17" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="16">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="18" value="Consultar tabla de posiciones" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="517" width="380" height="46" />
+        </mxCell>
+        <mxCell id="19" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="18">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="20" value="Consultar historial por jugador" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="581" width="380" height="46" />
+        </mxCell>
+        <mxCell id="21" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="20">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="22" value="Recibir recordatorio local" style="fontFamily=Arial;fontSize=14;fontColor=#000000;ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="645" width="380" height="46" />
+        </mxCell>
+        <mxCell id="23" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="4" target="22">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="24" value="" style="fontFamily=Arial;fontSize=14;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="22" target="5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
