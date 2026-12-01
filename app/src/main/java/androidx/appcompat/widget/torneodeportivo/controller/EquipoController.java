@@ -7,15 +7,12 @@ import java.util.Set;
 
 public class EquipoController {
     private final BaseDeDatos db;
-
     public EquipoController(Context context) {
         this(BaseDeDatos.getInstance(context));
     }
-
     EquipoController(BaseDeDatos db) {
         this.db = db;
     }
-
     public String crear(String nombre, Set<Integer> jugadores) {
         if (nombre.trim().isEmpty()) {
             return "Ingresa el nombre del equipo";
