@@ -23,18 +23,6 @@ Aplicación Android para organizar torneos deportivos amateur entre amigos y equ
 3. Selecciona un emulador o conecta un dispositivo con Android 11 (API 30) o superior.
 4. Selecciona la configuración `app` y pulsa **Run**.
 
-## Cómo usar la app
-
-1. Registra los jugadores. Para un torneo por equipos, entra a **Administrar equipos** y selecciona los integrantes de cada equipo.
-2. Crea un torneo en modalidad individual o por equipos. Abre **Inscribir jugadores o equipos** y registra al menos dos participantes.
-3. En **Programar partidos**, elige el torneo y los participantes, e indica la fecha y hora. Habilita las notificaciones si Android te pide permiso. El aviso local se programa aproximadamente dos horas antes del encuentro y su horario de entrega depende del sistema.
-4. Abre el encuentro desde la lista del torneo. Guarda el marcador o usa **Corregir resultado** para actualizarlo.
-5. Consulta **Tabla de posiciones** o **Estadísticas** desde el inicio. La clasificación y el historial reflejan el último resultado guardado.
-
-## Tecnología y evidencias
-
-Java, Android SDK, AndroidX RecyclerView, Gradle y Room sobre SQLite. El código sigue MVC. Las pantallas muestran los datos, los controladores aplican las reglas y Room conserva los registros en el dispositivo.
-
 - [Plan de avance](PLAN_DE_AVANCE.docx)
 - [Recorrido de prueba por equipos y capturas](Evidencias/Prueba%20por%20equipos/README.md)
 - [Pruebas de competencia y recordatorios](app/src/androidTest/java/androidx/appcompat/widget/torneodeportivo/controller/CompetenciaTest.java)
