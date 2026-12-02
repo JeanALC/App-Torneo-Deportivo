@@ -1,0 +1,149 @@
+# Sustentación del proyecto Torneo Deportivo
+
+## 0:00–2:00 | Presentación
+
+[Muestra la pantalla de inicio de la app.]
+
+Buenos días, profesor. Soy Jean Andrés López Castillo y hoy voy a mostrarles mi aplicación **Torneo Deportivo**.
+
+Imaginen que un grupo de amigos organiza un campeonato. Uno manda los horarios por WhatsApp, otro anota los resultados y alguien más lleva la tabla. Todo parece sencillo hasta que cambian un partido de hora o alguien se da cuenta de que anotaron mal un resultado. Ahí empieza la pregunta de siempre: «¿Cuál es el horario correcto?» o «¿Cómo va la tabla?».
+
+El proyecto parte de ese problema. La idea es que la persona que organiza el torneo pueda hacer todo desde una sola aplicación. Aquí registra a los jugadores, arma los equipos, programa los partidos y guarda los marcadores. Con esos marcadores, la app calcula la tabla de posiciones y arma el historial de cada jugador. También puede mostrar un aviso antes de un encuentro.
+
+En la pantalla de inicio están los accesos a esas funciones. Se puede organizar un torneo individual o por equipos. Hoy voy a usar la modalidad por equipos y les voy a mostrar algo que puede pasar en cualquier campeonato: primero voy a guardar un resultado y después lo voy a corregir para ver qué cambia en la tabla y en el historial.
+
+## 2:00–3:35 | Jugadores, equipos y torneos
+
+[Abre **Registrar jugador**, escribe un nombre de prueba y guárdalo. Muestra que aparece en la lista.]
+
+Lo primero es registrar a las personas que van a participar. Aquí pongo el nombre del jugador. El correo y la posición son opcionales, así que puedo guardar el registro solo con el nombre. Cuando guardo, ya puedo encontrarlo en la lista.
+
+[Abre **Administrar equipos** y muestra un equipo con sus integrantes.]
+
+Con los jugadores registrados ya puedo armar un equipo. Le pongo un nombre y elijo quiénes lo integran. También puedo abrir un equipo que ya existe y revisar su lista de integrantes.
+
+[Muestra el formulario **Crear torneo**.]
+
+Para crear un torneo, pongo el nombre, elijo el deporte, la fecha de inicio y cuántos participantes puede tener. También elijo si competirán jugadores o equipos. Para esta demo tengo preparada la **Copa de la Amistad**, que es un torneo de fútbol por equipos. Vamos a usar ese torneo para seguir el recorrido.
+
+## 3:35–4:50 | Inscripción y validaciones
+
+[Abre **Inscribir jugadores o equipos**, elige la Copa de la Amistad y muestra los inscritos. Intenta volver a inscribir a un equipo que ya aparece.]
+
+Tener un equipo registrado es como tenerlo en una agenda. Para que compita en esta copa, también tengo que inscribirlo. En esta pantalla puedo ver quiénes ya están inscritos y cuántos cupos quedan.
+
+Voy a intentar inscribir otra vez a un equipo que ya está en la lista. Veamos qué mensaje aparece.
+
+[Deja el mensaje visible unos segundos. Lee el motivo que muestre la app.]
+
+Aquí la aplicación me explica por qué no puede guardar la inscripción. Si el mensaje dice que se alcanzó el cupo, significa que ya se llenaron los lugares. Si me indica que el equipo ya está inscrito, significa que no puedo agregarlo dos veces. Esto ayuda a que la lista que voy a usar para programar partidos sea correcta.
+
+## 4:50–6:10 | Programación y recordatorios
+
+[Abre **Programar partidos** y elige un encuentro de prueba entre AC Milan y Bayern Múnich. Usa una fecha y hora futuras. Abre el encuentro desde la lista.]
+
+Ahora sí, vamos a programar el partido. Elijo la copa, selecciono al AC Milan y al Bayern Múnich, y pongo la fecha y la hora.
+
+Aquí aparecen los equipos que ya están inscritos. Si elijo el mismo equipo en los dos campos, la aplicación me pide que seleccione dos distintos. También comprueba que el horario sea futuro y que el partido no quede antes de que empiece el torneo.
+
+Al guardar, aparece en la lista con el estado **Programado**. Si después el organizador necesita moverlo, puede abrir el detalle y cambiar la fecha o la hora mientras siga pendiente.
+
+Si las notificaciones están habilitadas, la app prepara un recordatorio para ese encuentro. Si cambio el horario, actualiza el aviso. Y si ya guardé el resultado y marqué el partido como finalizado, retira el aviso pendiente.
+
+## 6:10–9:00 | Resultado, tabla e historial
+
+[Abre el partido y guarda **AC Milan 2–1 Bayern Múnich**. Después abre **Tabla de posiciones** y señala las dos filas.]
+
+Para la prueba voy a poner que el AC Milan ganó dos a uno. Guardo el marcador y el encuentro pasa a **Finalizado**.
+
+Ahora abro la tabla de posiciones. En fútbol son tres puntos por ganar, uno por empatar y cero por perder. En estas dos filas podemos ver cómo ese resultado se refleja en los puntos, los partidos jugados y la diferencia de goles.
+
+[Regresa al mismo encuentro, pulsa **Corregir resultado** y guarda **0–3**. Vuelve a la tabla y señala los puntos y la columna **PJ**.]
+
+Ahora imaginemos que me avisan que el marcador estaba mal anotado y que en realidad ganó el Bayern tres a cero. Abro el mismo partido, pongo el resultado correcto y vuelvo a la tabla.
+
+Fíjense en dos cosas. La primera es que los puntos de este encuentro ahora le corresponden al Bayern. La segunda es que corregir el marcador no sumó otro partido jugado. Sigue siendo el mismo encuentro.
+
+[Abre **Estadísticas** y elige a un integrante del AC Milan. Si tienes tiempo, cierra y vuelve a abrir la app para mostrar el marcador guardado.]
+
+También puedo revisar cómo quedó ese resultado en el historial de un jugador. Como este torneo es por equipos, si elijo a un integrante del AC Milan, este encuentro aparece como una derrota de su equipo. En esta pantalla puedo consultar el marcador y el balance de partidos ganados, empatados y perdidos.
+
+Los datos quedan guardados en el dispositivo. Por eso, si cierro la aplicación y vuelvo a abrirla, todavía puedo encontrar el marcador corregido.
+
+## 9:00–10:00 | Cómo está organizado el código
+
+[Cambia a Android Studio y muestra los paquetes `view`, `controller` y `model`.]
+
+Ahora vamos a ver qué pasa por dentro cuando pulso esos botones. El código está organizado con el patrón **Modelo–Vista–Controlador**, o MVC. La forma más fácil de entenderlo es seguir un dato desde la pantalla hasta donde se guarda.
+
+La **vista** es la pantalla donde yo elijo, escribo o pulso un botón. El **controlador** revisa si lo que pedí se puede hacer. Y el **modelo** trabaja con los datos que se guardan en la base local, que en este proyecto es SQLite. Uso Room para que el código de Android pueda consultar y guardar esos registros.
+
+Voy a mostrar tres ejemplos de lo que acabamos de hacer: inscribir, programar y guardar un resultado.
+
+## 10:00–12:00 | Código de la inscripción
+
+[Abre `InscripcionActivity.java`, señala `guardar()` y sigue la llamada a `inscribirCompetidor()` en `TorneoController.java`.]
+
+Empiezo con la inscripción. Aquí, en `InscripcionActivity`, el método `guardar()` recoge el torneo y el equipo que elegí en la pantalla. Luego se los pasa a `TorneoController`.
+
+Pensemos en el intento que hicimos hace un rato, cuando quise inscribir otra vez a un equipo. La decisión se toma aquí. El controlador revisa si el equipo ya estaba inscrito, si todavía hay cupo y si alguno de sus jugadores ya representa a otro equipo en el mismo torneo.
+
+Si encuentra un problema, devuelve el mensaje que luego aparece en la pantalla. Si todo está bien, le pide a la base de datos que guarde la inscripción.
+
+[Abre `EquipoDao.java` y muestra el diagrama de secuencia de inscripción.]
+
+En `EquipoDao` está la operación con la que se guarda el vínculo entre el equipo y el torneo. Y aquí, en el diagrama, se ve el mismo orden. El organizador elige el equipo. La pantalla manda los datos. El controlador hace las comprobaciones. Por último, la base guarda la inscripción y la pantalla actualiza la lista.
+
+## 12:00–14:15 | Código de la programación y el aviso
+
+[Abre `ProgramarPartidoActivity.java`. Sigue la llamada a `programar()` en `PartidoController.java`.]
+
+En la programación, la pantalla recoge el torneo, los dos participantes, la fecha y la hora. Esos datos llegan a `PartidoController`. Aquí se comprueba que ambos estén inscritos, que sean distintos y que el horario sea válido.
+
+Si todo está bien, se guarda el partido como **Programado**. Esa parte la hace `PartidoDao`, que es el archivo que tiene las operaciones para guardar y consultar partidos en la base de datos.
+
+[Señala `reprogramar()` y abre `RecordatorioPartido.java`.]
+
+Ahora veamos qué pasa con el aviso. Primero se guarda el horario. Después, el código de `RecordatorioPartido` le pide a Android que programe el recordatorio. Si cambio el horario, se actualiza usando la nueva fecha y hora.
+
+[Abre el diagrama de secuencia de programación y señala el guardado seguido del aviso.]
+
+Este orden importa. Por ejemplo, si intento cambiar la fecha a un horario inválido, la aplicación me muestra un mensaje y conserva el horario que ya tenía guardado. Como ese cambio se rechazó, tampoco se actualiza el aviso.
+
+## 14:15–17:00 | Código del marcador, las posiciones y el historial
+
+[Abre `DetallePartidoActivity.java` y sigue la llamada a `guardarResultado()` en `PartidoController.java`.]
+
+Cuando ingreso un marcador, esta pantalla envía tres datos. Envía los dos valores que escribí y el identificador del partido. Ese identificador funciona como el número que le permite a la app encontrar el encuentro exacto que estoy editando.
+
+[Abre ReglasCompetencia.java y señala validar(), puntos() y orden().]
+
+Creé ReglasCompetencia porque cada deporte tiene reglas distintas. Por ejemplo, un empate es válido en fútbol, pero en básquet el marcador final necesita un ganador. En vóley, en cambio, el resultado se registra en sets, como tres a cero o tres a dos.
+
+Puse esas reglas en un solo lugar para que la app las use tanto al guardar un marcador como al calcular la tabla. validar() revisa si el resultado se puede guardar, puntos() indica cuántos puntos le toca a cada lado y orden() dice cómo se ordena la clasificación y cómo se resuelven los empates. Así, si cambia una regla, sé dónde actualizarla.
+
+[Señala el cambio de `marcador1`, `marcador2`, el estado `Finalizado` y la llamada a `actualizar()`.]
+
+Aquí está la explicación de por qué el partido no se contó dos veces. Cuando cambié el dos a uno por el cero a tres, el código buscó el partido por su identificador y cambió esos dos valores en el mismo registro.
+
+[Abre `EstadisticasController.java` y muestra `posiciones()` e `historial()`.]
+
+Cuando entro a la tabla, `posiciones()` toma los partidos finalizados del torneo y calcula lo que corresponde a cada participante. Si vuelvo a abrir la tabla después de corregir un marcador, el cálculo se hace con el nuevo resultado.
+
+Para el historial, la app busca los encuentros finalizados relacionados con el jugador. Si el torneo es individual, lo busca como participante del encuentro. Si es por equipos, busca los resultados de su equipo.
+
+[Muestra el diagrama de clases. Señala `Torneo`, `Partido` e `Integrante`.]
+
+En el diagrama se puede seguir esa relación. El torneo tiene sus partidos. Cada partido conserva el horario, el estado y el marcador. Y `Integrante` permite saber a qué equipo pertenece un jugador. Con esa información se puede pasar de un marcador guardado al historial que vemos en la pantalla.
+
+## 17:00–19:00 | Dificultades y cierre
+
+[Vuelve a la aplicación y deja visible la tabla o el historial.]
+
+Una dificultad del proyecto fue agregar los equipos y los marcadores cuando ya había datos guardados. Si alguien había registrado jugadores o torneos, era importante que siguieran apareciendo al actualizar la app. Para eso se agregó una migración, que es una forma de actualizar la estructura de la base sin perder los registros existentes. Lo comprobamos en el emulador.
+
+La otra dificultad fue cómo manejar una corrección de marcador. Lo resolvimos guardando el cambio en el mismo partido y calculando la tabla con los resultados que estén guardados en ese momento. Eso es lo que vimos al cambiar el dos a uno por el cero a tres.
+
+Sobre el alcance, esta versión está pensada para que el organizador gestione el torneo desde su dispositivo. Los avisos llegan a ese mismo dispositivo. La prueba de los recordatorios se hizo en el emulador y queda por probarlos en un celular físico. Si más adelante hiciera falta llevar datos como goles o asistencias por persona, se podrían agregar al detalle de cada partido.
+
+Y con eso cierro la demostración. Vimos cómo se pasa de registrar participantes a tener un torneo con partidos programados, resultados guardados, una tabla que se calcula automáticamente y un historial que se puede volver a consultar. Muchas gracias.

@@ -17,7 +17,6 @@ import java.util.concurrent.Callable;
 
 public class DetallePartidoActivity extends PantallaCompetencia {
     public static final String EXTRA_PARTIDO = "id_partido";
-
     private PartidoController controller;
     private LinearLayout contenido, opcionesFecha;
     private TextView estado, calendario, regla;
