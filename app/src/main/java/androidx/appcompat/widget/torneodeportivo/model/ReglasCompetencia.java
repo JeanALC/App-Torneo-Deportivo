@@ -39,7 +39,6 @@ public enum ReglasCompetencia {
     public Comparator<FilaPosiciones> orden() {
         Comparator<FilaPosiciones> puntos = Comparator.comparingInt(f -> f.puntos);
         if (this == VOLEY) {
-            // Liga local: primero victorias, luego puntos y diferencia de sets.
             return Comparator.comparingInt((FilaPosiciones f) -> f.ganados)
                     .thenComparing(puntos).thenComparingInt(FilaPosiciones::diferencia)
                     .thenComparingInt(f -> f.favor).reversed();
